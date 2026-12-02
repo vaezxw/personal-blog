@@ -129,6 +129,7 @@
               :src="project.showcase.gallery[0].src"
               :alt="project.showcase.gallery[0].title || project.name"
               class="project-preview-thumb"
+              :class="{ portrait: project.showcase.portrait }"
               loading="lazy"
             />
             <div class="project-preview-meta">
@@ -714,6 +715,10 @@ onUnmounted(() => {
   flex-shrink: 0;
   background: #0b1220;
   border: 1px solid var(--line);
+}
+
+.project-preview-thumb.portrait {
+  object-fit: contain;
 }
 
 .project-preview-meta {

@@ -411,6 +411,61 @@ const projectsBase = [
         '多用户：改密、管理员建号、家目录隔离；账号页懒加载目录树（数量 / 总大小）与头像（预设 + 上传）',
         '独立图床域名、功能开关可热关入口；附 CLI 与 Chrome 扩展；源码 fork 自开源 Davflare 并持续自用增强',
       ],
+      showcase: {
+        tagline: 'Cloudflare Pages + R2 驱动的个人云盘、图床、WebDAV 与书签工作区一体化站点',
+        intro:
+          'Davflare 基于 Cloudflare Pages Functions 直连 R2 对象存储构建，无需购买传统服务器即可拥有个人私有网盘、独立图床域名、WebDAV 挂载与静态站托管能力。在开源版基础上持续自用增强，加入了多账号家目录隔离、懒加载目录统计、可热开关的功能模块以及配套的浏览器书签库与 Chrome 扩展。',
+        highlights: [
+          {
+            title: 'Web 网盘与多视图预览',
+            desc: '支持卡片网格 / 列表双视图、按文件类型筛选、全盘搜索、大文件分块上传，以及图片/视频/PDF 的站内无刷新灯箱预览。',
+          },
+          {
+            title: '安全分享、WebDAV 与 MCP',
+            desc: '支持自定义有效期与提取码的分享链接、回收站还原、标准 WebDAV Class 1/2 挂载、API Key 鉴权及约 25 个 MCP 工具。',
+          },
+          {
+            title: '多账号隔离与权限后台',
+            desc: '管理员建号、独立家目录沙箱、改密与预设/上传头像，账号管理页支持懒加载目录树与文件夹数量/容量汇总。',
+          },
+          {
+            title: '书签库与跨端扩展生态',
+            desc: '内置带拼音搜索、多级文件夹与标签筛选的书签/工作区面板，并配套 CLI 命令行工具与 Chrome 浏览器扩展。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/davflare/01-drive-light.webp',
+            title: '网盘主界面（浅色模式）',
+            caption: '顶部集成全盘搜索、文件类型过滤、WebDAV / API 入口与视图切换，支持文件夹统计与卡片网格浏览。',
+          },
+          {
+            src: '/projects/davflare/02-drive-dark.webp',
+            title: '网盘主界面（暗夜模式）',
+            caption: '暖橙强调色的暗色主题面板，支持一键昼夜切换，兼顾夜间长时间文件管理体验。',
+          },
+          {
+            src: '/projects/davflare/03-file-preview.webp',
+            title: '站内高清文件预览灯箱',
+            caption: '直接在线预览图片、音视频与 PDF 文档，支持旋转、缩放比例、上一/下一快速切换、重命名与下载。',
+          },
+          {
+            src: '/projects/davflare/04-share-modal.webp',
+            title: '加密外链分享与提取码管理',
+            caption: '支持设置分享有效期（如 7 天）与可选提取码，生成短链并统一查看或撤销已创建的分享。',
+          },
+          {
+            src: '/projects/davflare/05-bookmarks-dark.webp',
+            title: '个人书签库与工作区（暗色）',
+            caption: '集成文件夹树、置顶收藏、标签过滤、拼音搜索与工作区分组，作为浏览器扩展与网盘一体入口。',
+          },
+          {
+            src: '/projects/davflare/06-bookmarks-light.webp',
+            title: '个人书签库与工作区（浅色）',
+            caption: '支持卡片与列表切换、预设筛选器及快速新建，适配多设备浏览器日常资料沉淀。',
+          },
+        ],
+      },
     },
     en: {
       name: 'Davflare · Personal Drive',
@@ -422,6 +477,61 @@ const projectsBase = [
         'Multi-user: password change, admin-created accounts, home jails; accounts page with lazy file tree (counts / size) and avatars (presets + upload)',
         'Separate image-host hostname, feature flags to gate surfaces; CLI + Chrome extension; forked from open-source Davflare with ongoing personal upgrades',
       ],
+      showcase: {
+        tagline: 'Zero-server personal cloud drive, image host, WebDAV & bookmark workspace powered by Cloudflare Pages + R2',
+        intro:
+          'Davflare runs on Cloudflare Pages Functions connected directly to R2 object storage—delivering private cloud storage, a dedicated image host domain, WebDAV mounting, and static-site hosting without traditional servers. Continuously upgraded from the open-source base with multi-user home isolation, lazy directory size trees, feature flags, and a companion Chrome extension.',
+        highlights: [
+          {
+            title: 'Web File Manager & Previews',
+            desc: 'Grid/list views, media-type filters, global search, chunked uploads, and an inline lightbox previewer for images, videos, and PDFs.',
+          },
+          {
+            title: 'Shares, WebDAV & MCP Tools',
+            desc: 'Expiring share links with passcodes, trash recovery, WebDAV Class 1/2 support, scoped API keys, and ~25 MCP tools.',
+          },
+          {
+            title: 'Multi-User Home Isolation',
+            desc: 'Admin user provisioning, per-user home jails, custom avatars, and an accounts console with lazy file-tree counts and sizes.',
+          },
+          {
+            title: 'Bookmarks & Browser Extension',
+            desc: 'Includes a workspace bookmark library with pinyin search, nested folders, and tags alongside a CLI and Chrome extension.',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/davflare/01-drive-light.webp',
+            title: 'Cloud Drive Grid View (Light)',
+            caption: 'Unified toolbar with global search, media-type filters, WebDAV/API quick entries, and folder item/size summary.',
+          },
+          {
+            src: '/projects/davflare/02-drive-dark.webp',
+            title: 'Cloud Drive Grid View (Dark)',
+            caption: 'Warm-amber dark theme toggle for comfortable night-time browsing and file organization.',
+          },
+          {
+            src: '/projects/davflare/03-file-preview.webp',
+            title: 'Inline Media & Document Preview',
+            caption: 'Preview images, media, and documents directly in the browser with rotate, zoom, rename, share, and download actions.',
+          },
+          {
+            src: '/projects/davflare/04-share-modal.webp',
+            title: 'Passcode-Protected Share Links',
+            caption: 'Configure expiration windows and optional extraction codes with one-click copy and link revocation.',
+          },
+          {
+            src: '/projects/davflare/05-bookmarks-dark.webp',
+            title: 'Bookmarks & Workspaces (Dark)',
+            caption: 'Nested folders, tags, pinned items, and pinyin search built into the companion workspace panel.',
+          },
+          {
+            src: '/projects/davflare/06-bookmarks-light.webp',
+            title: 'Bookmarks & Workspaces (Light)',
+            caption: 'Filter presets and card/list view toggles synced with the Chrome extension.',
+          },
+        ],
+      },
     },
   },
   {
@@ -469,6 +579,57 @@ const projectsBase = [
         '书源引擎兼容阅读 / Legado 风格 JSON：粘贴导入、导出分享与一键清空、跨源模糊 / 精准搜索、按章拉取并本地缓存',
         'Riverpod 状态管理；Codemagic 云构建未签名 IPA / release APK，Sideloadly 装到 iPhone 自用',
       ],
+      showcase: {
+        portrait: true,
+        tagline: '一套 Flutter 代码跨 Android / iOS / Web 的极简本地小说阅读器，支持 Legado 书源与听书',
+        intro:
+          '墨架（InkShelf）是一款克制纯净的本地小说阅读器，采用 Riverpod 管理全端状态。核心围绕「本地书架 + 可配置书源 + 沉浸阅读设置」三栏展开，不内置任何在线书城；在 Web 端大文本自动切换至 IndexedDB 防止 localStorage 配额溢出，并通过 Codemagic 云构建产出未签名 IPA 与 Android Release APK。',
+        highlights: [
+          {
+            title: '本地解码分章与封面书架',
+            desc: '支持 UTF-8 / GBK 自动编码识别与正则分章，书架展示阅读进度角标、封面网格检索、书籍详情管理与远程章节增量刷新。',
+          },
+          {
+            title: '三模式阅读器与语音听书',
+            desc: '内置左右翻页、上下滚动与仿真翻页三种模式；集成目录跳转、书签、字号行距调节、昼夜纸感主题、自动滚动及 TTS 语音朗读。',
+          },
+          {
+            title: 'Legado 风格书源引擎',
+            desc: '支持粘贴/文件导入 JSON 书源并一键导出备份，支持跨源模糊或精准匹配搜索，选定结果后自动拉取目录并缓存正文。',
+          },
+          {
+            title: '无 Mac 云端打包工作流',
+            desc: '根目录集成 codemagic.yaml 双端流水线，在 Windows 完成代码编写后由 Codemagic 云端产出 Android APK 与可侧载 IPA。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/ink-shelf/01-shelf.webp',
+            title: '本地书架网格与 TXT 导入',
+            caption: '支持一键导入本地 TXT 并自动识别编码分章，封面卡片实时标注当前阅读章节进度与本地缓存状态。',
+          },
+          {
+            src: '/projects/ink-shelf/02-reader.webp',
+            title: '沉浸式纸感阅读正文页',
+            caption: '温润护眼的纸感色调与自适应分页排版，轻点屏幕中间即可呼出或收起上下阅读工具栏。',
+          },
+          {
+            src: '/projects/ink-shelf/03-reader-toolbar.webp',
+            title: '阅读工具栏（目录 / 听书 / 排版）',
+            caption: '顶栏集成书签、TTS 听书与更多操作；底栏快速切换目录、字体字号、章节进度与上一/下一章。',
+          },
+          {
+            src: '/projects/ink-shelf/04-sources.webp',
+            title: '可配置书源管理与搜索双栏',
+            caption: '不预置任何书城，支持粘贴/导入 Legado 风格 JSON 书源规则，支持跨源搜索、启停管理与导出备份。',
+          },
+          {
+            src: '/projects/ink-shelf/05-settings.webp',
+            title: '阅读偏好与全局设置',
+            caption: '统一配置默认翻页方式、默认字号、阅读外观（跟随系统/纸感/夜间）、自动阅读速度与缓存清理。',
+          },
+        ],
+      },
     },
     en: {
       name: 'InkShelf (Flutter)',
@@ -480,6 +641,57 @@ const projectsBase = [
         'Book-source engine compatible with Legado-style JSON: paste/import, export/share and one-tap clear, cross-source fuzzy or exact search, chapter fetch into local cache',
         'Riverpod state; Codemagic cloud builds unsigned IPA / release APK, install on iPhone with Sideloadly',
       ],
+      showcase: {
+        portrait: true,
+        tagline: 'Cross-platform Flutter local novel reader for Android, iOS & Web with configurable JSON sources and TTS',
+        intro:
+          'InkShelf (Flutter) is a clean local-first novel reader powered by Riverpod. Organized into three focused tabs—Bookshelf, Sources, and Settings—it avoids built-in bookstores, routes large Web text files to IndexedDB to bypass storage quota limits, and uses Codemagic CI to compile Android release APKs and unsigned iOS IPAs.',
+        highlights: [
+          {
+            title: 'Auto Chapter Split & Cover Shelf',
+            desc: 'Detects UTF-8/GBK encodings on local TXT imports, splits chapters automatically, and tracks reading progress on a searchable cover grid.',
+          },
+          {
+            title: 'Three Reading Modes & TTS',
+            desc: 'Supports horizontal page flip, vertical scroll, and page-curl modes alongside bookmarks, TOC jump, paper/night themes, auto-scroll, and TTS.',
+          },
+          {
+            title: 'Legado-Compatible Source Engine',
+            desc: 'Paste or import JSON book sources, back them up in one tap, run fuzzy/exact cross-source searches, and cache chapters locally.',
+          },
+          {
+            title: 'Codemagic Cloud CI Builds',
+            desc: 'Configured with codemagic.yaml workflows to build release APKs and sideloadable iOS IPAs directly from a Windows development workflow.',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/ink-shelf/01-shelf.webp',
+            title: 'Bookshelf Grid & Local TXT Import',
+            caption: 'One-tap TXT import with automatic chapter splitting and cover cards showing live chapter progress.',
+          },
+          {
+            src: '/projects/ink-shelf/02-reader.webp',
+            title: 'Distraction-Free Paper Reader',
+            caption: 'Warm paper-tinted paginated layout; tap the center of the screen to toggle the top and bottom toolbars.',
+          },
+          {
+            src: '/projects/ink-shelf/03-reader-toolbar.webp',
+            title: 'Reader Controls (TOC / TTS / Typography)',
+            caption: 'Quick access to bookmarks, audio TTS playback, chapter TOC, font sizing, and chapter navigation.',
+          },
+          {
+            src: '/projects/ink-shelf/04-sources.webp',
+            title: 'Configurable Book Sources & Search',
+            caption: 'Manage custom Legado-style JSON sources, export backups, and search across enabled sources without preloaded stores.',
+          },
+          {
+            src: '/projects/ink-shelf/05-settings.webp',
+            title: 'Reading Preferences & Cache Settings',
+            caption: 'Configure default page-turn gesture, typography scale, theme mode, auto-scroll speed, and local storage cleanup.',
+          },
+        ],
+      },
     },
   },
   {
@@ -498,6 +710,51 @@ const projectsBase = [
         '预测页：ret5 / RSI / 均线距离等规则因子打分；OpenNext 把 Next.js 15 部署到 Workers，另有 D1 / R2 研究数据',
         '公开延迟数据，仅供学习研究，不构成投资建议',
       ],
+      showcase: {
+        tagline: 'Cloudflare Workers + Next.js 15 全栈量化研究与 A 股延迟盯盘台',
+        intro:
+          '天才交易台是一套基于 Cloudflare 边缘计算体系搭建的个人行情研究看板：前端采用 Next.js 15 经 OpenNext 编译部署于 Workers，后端由 Hono API Worker 聚合东方财富延迟数据（指数失败时自动回退腾讯行情），配合 Cloudflare KV 60 秒缓存与 D1 / R2 历史研究数据，覆盖 A 股盯盘、板块联动、全球标的行情与规则因子打分。',
+        highlights: [
+          {
+            title: '高密度 A 股盯盘总览',
+            desc: '单屏聚合上证/深证/创业板/科创50 四大指数、主力资金净流入榜、盘面情绪综述、全市场涨跌分布直方图、指数分时曲线与实时快讯。',
+          },
+          {
+            title: '领涨板块与个股强联动',
+            desc: '自动抓取当日涨幅领先概念板块，并在底部联动展示各板块领涨核心标的与实时净流入，一眼掌握市场主线节奏。',
+          },
+          {
+            title: '双源容错与边缘缓存',
+            desc: 'Hono API Worker 统一代理东方财富延迟接口与腾讯行情备用源，利用 KV 60 秒缓存保护上游接口并实现国内边缘加速。',
+          },
+          {
+            title: '全球标的研究与规则因子',
+            desc: '支持 SPY、QQQ、NVDA、AAPL 等全球标的 OHLCV 趋势查看，并在预测页基于 ret5、RSI 与均线距离输出量化规则打分。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/genius-desk/01-dashboard.webp',
+            title: 'A 股延迟盯盘台主看板',
+            caption: '四大核心指数条、概念主力资金流向、情绪综述、上证分时图、涨跌家数分布、快讯公告与领涨板块联动全屏呈现在一个终端视图中。',
+          },
+          {
+            src: '/projects/genius-desk/02-market.webp',
+            title: 'A 股指数与概念板块涨幅榜',
+            caption: '集中展示当日主要指数与概念板块涨幅排行及领涨代表个股，便于快速切换盯盘焦点。',
+          },
+          {
+            src: '/projects/genius-desk/03-predictions.webp',
+            title: '规则因子预测打分面板',
+            caption: '基于日线动量 ret5、RSI 强弱与均线偏离度计算方向信号（UP / NEUTRAL / DOWN）与置信度权重。',
+          },
+          {
+            src: '/projects/genius-desk/04-global.webp',
+            title: '全球标的延迟行情研究页',
+            caption: '通过 Yahoo 延迟接口展示 SPY、QQQ、AAPL、NVDA 等美股与 ETF 的 3 个月日线价格走势。',
+          },
+        ],
+      },
     },
     en: {
       name: 'Genius Trading Desk',
@@ -509,6 +766,51 @@ const projectsBase = [
         'Predictions: rule factors (ret5 / RSI / MA distance); Next.js 15 via OpenNext on Workers, plus D1 / R2 research storage',
         'Public delayed data for learning only — not investment advice',
       ],
+      showcase: {
+        tagline: 'Full-stack delayed A-share monitoring desk & rule-based factor research on Cloudflare Workers',
+        intro:
+          'Genius Trading Desk is an edge-deployed market research dashboard. Built with Next.js 15 via OpenNext on Cloudflare Workers and backed by a Hono API Worker, it aggregates delayed East Money endpoints with automatic Tencent fallback, 60-second KV caching, and D1/R2 storage for global ETF/equity studies.',
+        highlights: [
+          {
+            title: 'All-in-One A-Share Desk',
+            desc: 'Combines four major index cards, sector capital flows, market sentiment summary, intraday line chart, breadth histogram, and flash news.',
+          },
+          {
+            title: 'Leading Boards & Stock Links',
+            desc: 'Highlights top-gaining concept boards alongside their net inflows and leading constituent stocks in a compact bottom grid.',
+          },
+          {
+            title: 'Resilient Edge Data Pipeline',
+            desc: 'Hono Worker queries delayed East Money feeds (falling back to Tencent quotes) and caches responses in Cloudflare KV for 60 seconds.',
+          },
+          {
+            title: 'Global Research & Factor Scores',
+            desc: 'Tracks SPY, QQQ, NVDA, and AAPL via Yahoo delayed OHLCV charts and scores rule factors (ret5, RSI, MA distance).',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/genius-desk/01-dashboard.webp',
+            title: 'A-Share Delayed Monitoring Dashboard',
+            caption: 'Four-index header, sector capital net inflows, intraday chart, market breadth buckets, flash news, and leading boards.',
+          },
+          {
+            src: '/projects/genius-desk/02-market.webp',
+            title: 'Market Indices & Hot Concept Boards',
+            caption: 'Ranked daily concept boards paired with their top leading stocks and percentage moves.',
+          },
+          {
+            src: '/projects/genius-desk/03-predictions.webp',
+            title: 'Rule-Based Factor Scoring',
+            caption: 'Evaluates UP / NEUTRAL / DOWN directional signals with confidence percentages using ret5 and RSI metrics.',
+          },
+          {
+            src: '/projects/genius-desk/04-global.webp',
+            title: 'Global Equities & ETF Research',
+            caption: 'Interactive selector and 3-month close-price trend chart for US ETFs and major equities.',
+          },
+        ],
+      },
     },
   },
   {
@@ -527,6 +829,61 @@ const projectsBase = [
         '性能优化：列表接口瘦身与 lean enrich、文章/me/首页短 TTL 缓存与请求去重、KeepAlive 软刷新、转载 stash 秒开、发布后预热缓存',
         '工程实践：D1 迁移演进、国内可直连 Cloudflare Pages、中英双语与主题切换',
       ],
+      showcase: {
+        tagline: 'Vue 3 + Cloudflare 全栈个人博客：内容创作、社交互动、数据洞察、本地工具箱与站内 AI',
+        intro:
+          '「墨痕」是完全独立设计并部署在 Cloudflare Pages + Functions + D1 + R2 上的全栈博客系统。除了基础的 Markdown / 富文本双模写作、文章目录大纲与多用户社交互动外，还内置了 Chart.js 数据仪表盘、11 款纯本地开发者工具箱、可自接 OpenAI 兼容模型与本机 Cursor CLI 的 AI 对话工作台，以及现在你正在浏览的双语个人档案与简历工作室。',
+        highlights: [
+          {
+            title: '边缘全栈与高性能缓存',
+            desc: 'Pages Functions 直连 D1 与 R2；实现列表瘦身裁剪、60s 短 TTL 内存缓存与并发去重、KeepAlive 无感刷新及发布后自动预热。',
+          },
+          {
+            title: '互动阅读与社交体系',
+            desc: '支持动态 TOC 目录大纲、代码高亮与 Mermaid 图表、赞/踩互斥、收藏、转载来源卡、互关好友私信分享文章与邮件定时摘要。',
+          },
+          {
+            title: 'Chart.js 数据仪表盘',
+            desc: '实时统计 30 天互动趋势、互动构成环形图、近一年 53 周发文热力图、高热文章排行及点踩情绪接受度分析。',
+          },
+          {
+            title: '站内工具箱与 AI 对话',
+            desc: '提供 JSON/Base64/AES/哈希/正则/文档转换等 11 款纯浏览器本地工具，并支持服务端加密保存模型密钥进行跨设备 AI 对话。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/mohhen/01-home-feed.webp',
+            title: '首页文章流与全局导航',
+            caption: '极简清爽的阅读列表布局，集成全站搜索、实时消息/通知角标、中英双语切换与昼夜主题切换。',
+          },
+          {
+            src: '/projects/mohhen/02-post-detail.webp',
+            title: '文章详情与侧边目录大纲',
+            caption: '支持 Markdown 排版、自适应滚动追踪大纲（TOC）、点赞/点踩互斥、收藏、转载与长图/二维码分享。',
+          },
+          {
+            src: '/projects/mohhen/03-analytics-dashboard.webp',
+            title: '创作者数据仪表盘',
+            caption: '展示总热度/阅读/赞踩 KPI、内容接受度分析、53 周发文热力图及 Chart.js 多维互动图表。',
+          },
+          {
+            src: '/projects/mohhen/04-toolbox.webp',
+            title: '纯本地在线开发者工具箱',
+            caption: '涵盖 JSON 格式化、中英互译、Base64 互转、AES 加密、时间戳、哈希、UUID、正则测试与文档格式转换。',
+          },
+          {
+            src: '/projects/mohhen/05-ai-chat.webp',
+            title: '站内 AI 对话工作台',
+            caption: '支持多模型 API 配置（服务端密文存储）与本机 Cursor CLI 中继，会话持久化至 D1 并支持 Markdown 渲染。',
+          },
+          {
+            src: '/projects/mohhen/06-about-dark.webp',
+            title: '暗黑模式终端风「关于我」',
+            caption: '支持昼夜双主题、中英切换、技术栈与项目双向高亮、长图推荐海报生成与一键简历工作室导出。',
+          },
+        ],
+      },
     },
     en: {
       name: 'Mohhen · Personal Blog',
@@ -538,6 +895,61 @@ const projectsBase = [
         'Perf: slim list APIs + lean enrich, short-TTL post/me/home caches with inflight dedupe, KeepAlive soft refresh, repost stash for instant compose, warm cache after publish',
         'Ops: D1 migrations, China-reachable Cloudflare Pages, bilingual UI and theme toggle',
       ],
+      showcase: {
+        tagline: 'Full-stack Vue 3 + Cloudflare blog with writing studio, social graph, analytics, toolbox & AI chat',
+        intro:
+          'Mohhen is a custom full-stack personal blog deployed on Cloudflare Pages, Functions, D1, and R2. Alongside dual rich-text/Markdown authoring and social interactions, it ships a Chart.js analytics dashboard, 11 client-side developer tools, an OpenAI-compatible AI chat workspace, and this bilingual About & Resume Studio.',
+        highlights: [
+          {
+            title: 'Edge Full-Stack & Caching',
+            desc: 'Pages Functions over D1 & R2 with slim list projections, short-TTL client caches, inflight request deduplication, KeepAlive refresh, and cache warming.',
+          },
+          {
+            title: 'Rich Reading & Social Flow',
+            desc: 'Floating scroll-tracked TOC, Markdown/Mermaid rendering, like/dislike mutex, favorites, repost source cards, mutual-friend DMs, and email digests.',
+          },
+          {
+            title: 'Chart.js Analytics Board',
+            desc: 'Visualizes 30-day engagement trends, interaction mix, a 53-week publishing heatmap, top posts, and dislike sentiment ratios.',
+          },
+          {
+            title: 'Local Toolbox & AI Chat',
+            desc: '11 offline browser utilities (JSON, Base64, AES, Hash, Regex, Doc convert) plus encrypted multi-provider AI chat & local Cursor CLI relay.',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/mohhen/01-home-feed.webp',
+            title: 'Home Feed & Global Header',
+            caption: 'Clean editorial post stream with instant search, unread notification badges, bilingual switcher, and day/night toggle.',
+          },
+          {
+            src: '/projects/mohhen/02-post-detail.webp',
+            title: 'Article Reader & Floating TOC',
+            caption: 'Markdown article layout with collapsible outline, like/dislike/favorite actions, reposting, and QR/poster sharing.',
+          },
+          {
+            src: '/projects/mohhen/03-analytics-dashboard.webp',
+            title: 'Author Analytics Dashboard',
+            caption: 'Summary KPI cards, sentiment & dislike-ratio breakdown, 53-week posting heatmap, and Chart.js visualizations.',
+          },
+          {
+            src: '/projects/mohhen/04-toolbox.webp',
+            title: 'Client-Side Developer Toolbox',
+            caption: '11 browser-local tools including JSON formatter, translator, Base64, AES crypto, timestamps, hashing, UUID, regex, and doc conversion.',
+          },
+          {
+            src: '/projects/mohhen/05-ai-chat.webp',
+            title: 'Built-in AI Chat Workspace',
+            caption: 'Persisted conversations connected to user-configured OpenAI-compatible endpoints or a local Cursor CLI relay.',
+          },
+          {
+            src: '/projects/mohhen/06-about-dark.webp',
+            title: 'Dark Theme About & Resume Terminal',
+            caption: 'Terminal-styled About view with interactive stack/project filtering, share poster generator, and Resume Studio.',
+          },
+        ],
+      },
     },
   },
   {
@@ -554,6 +966,51 @@ const projectsBase = [
         'CustomTkinter GUI + PyInstaller 打包 exe，支持定时多时段「一条龙」',
         '分析表 / 业务汇总 / 趋势图导出，QQ 邮箱 SMTP 自动发送附件',
       ],
+      showcase: {
+        tagline: 'Playwright 自动化采集 + SQLite 时序沉淀 + 波动率 Excel 报表与定时邮件一条龙桌面工具',
+        intro:
+          '面向个人学习与市场波动观察打造的 Python 桌面端数据分析工具。通过 Playwright 持久化登录态抓取指定城市与酒店的全房型公开价格，按「城市 × 酒店 × 入住日 × 房型 × 四时段」自动去重落入 SQLite 数据库，结合 CustomTkinter 图形界面提供均值、标准差、CV 变异系数、环比变化分析及定时自动执行与 QQ 邮箱报表推送。',
+        highlights: [
+          {
+            title: '全房型采集与时序去重',
+            desc: '支持持久化浏览器登录态与详页滚动全房型采集，按 10:00 / 14:00 / 18:00 / 22:00 四时段自动归档并 upsert 更新重复日期。',
+          },
+          {
+            title: '统计学分析与双报表导出',
+            desc: '自动计算各酒店价格均值、极值、标准差与 CV 波动率及日环比变动，一键生成带嵌入式趋势图的 Excel 分析表与业务汇总表。',
+          },
+          {
+            title: '多时段定时调度引擎',
+            desc: '内置滚动天数 / 固定区间调度器，可自定义多触发时刻与星期掩码，支持无头后台连续执行「采集 → 分析 → 导出 → 发邮」。',
+          },
+          {
+            title: 'QQ 邮箱推送与独立 exe 打包',
+            desc: '支持配置 QQ 邮箱 SMTP 授权码在导出后自动发送附件，并通过 PyInstaller 将 Python 运行时与 Chromium 浏览器打包为免安装版。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/hotel-analyzer/01-main-dark.webp',
+            title: '桌面 GUI 主界面与分析日志（深色）',
+            caption: '支持城市与指定酒店录入、入住日期选择、实时任务控制、CV 波动率与环比分析日志输出及底部免责确认机制。',
+          },
+          {
+            src: '/projects/hotel-analyzer/02-main-light.webp',
+            title: '桌面 GUI 主界面（浅色模式）',
+            caption: '跟随系统深浅外观切换的 CustomTkinter 桌面窗口，集成一条龙、采集、分析、导出与定时任务入口。',
+          },
+          {
+            src: '/projects/hotel-analyzer/03-schedule-dialog.webp',
+            title: '多时段定时采集调度中心',
+            caption: '支持配置滚动未来 N 天或固定日期区间、自定义 10:00 / 14:00 / 18:00 等多时刻节点及星期触发规则。',
+          },
+          {
+            src: '/projects/hotel-analyzer/04-mail-dialog.webp',
+            title: 'QQ 邮箱 SMTP 自动发送设置',
+            caption: '支持填写发件授权码、多收件人列表与邮件主题前缀，导出 Excel 报表后自动 SSL 加密推送附件。',
+          },
+        ],
+      },
     },
     en: {
       name: 'Hotel Price Collector & Analyzer',
@@ -564,6 +1021,51 @@ const projectsBase = [
         'CustomTkinter GUI + PyInstaller exe; scheduled multi-slot runs',
         'Analysis / business summary / charts; QQ SMTP auto-send',
       ],
+      showcase: {
+        tagline: 'Desktop Playwright collector, SQLite time-series analyzer, Excel volatility reporter & scheduler',
+        intro:
+          'A personal Python desktop tool built for non-commercial hotel rate tracking and market-volatility analysis. It uses Playwright with persisted login state to capture full room-type quotes, upserts time-series snapshots into SQLite across four daily slots, calculates CV volatility and day-over-day shifts, and automates multi-slot runs plus QQ SMTP Excel delivery.',
+        highlights: [
+          {
+            title: 'Full Room-Type Time-Series Store',
+            desc: 'Persists session state, scrolls detail pages for every room type, and upserts rows by city, hotel, check-in date, room type, and 4 daily time slots.',
+          },
+          {
+            title: 'Volatility Stats & Excel Charts',
+            desc: 'Computes mean, median, min/max, standard deviation, CV volatility, and day-over-day changes, exporting dual analysis & summary Excel workbooks.',
+          },
+          {
+            title: 'Multi-Slot Background Scheduler',
+            desc: 'Configure rolling N-day or fixed-range schedules with custom daily timestamps, weekday masks, and headless one-click pipelines.',
+          },
+          {
+            title: 'SMTP Auto-Delivery & Standalone EXE',
+            desc: 'Automatically emails generated Excel reports over SSL SMTP (QQ Mail) and bundles via PyInstaller with Playwright Chromium.',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/hotel-analyzer/01-main-dark.webp',
+            title: 'Desktop Workbench & Analytics Log (Dark)',
+            caption: 'City/hotel input, date range pickers, pipeline controls, live CV volatility & DoD log output, and compliance gate.',
+          },
+          {
+            src: '/projects/hotel-analyzer/02-main-light.webp',
+            title: 'Desktop Workbench (Light Mode)',
+            caption: 'System-adaptive CustomTkinter interface with one-click collect, analyze, Excel export, and scheduler actions.',
+          },
+          {
+            src: '/projects/hotel-analyzer/03-schedule-dialog.webp',
+            title: 'Multi-Slot Task Scheduler Dialog',
+            caption: 'Configure rolling date windows, multiple daily trigger times (10:00 / 14:00 / 18:00), weekday filters, and headless execution.',
+          },
+          {
+            src: '/projects/hotel-analyzer/04-mail-dialog.webp',
+            title: 'QQ Mail SSL SMTP Auto-Send Settings',
+            caption: 'Configure SMTP authorization code, recipient list, and subject prefix to automatically email exported Excel reports.',
+          },
+        ],
+      },
     },
   },
   {

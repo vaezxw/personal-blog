@@ -111,7 +111,12 @@
                 :title="shot.title"
                 @click="activeIndex = idx"
               >
-                <img :src="shot.src" :alt="shot.title" loading="lazy" />
+                <img
+                  :src="shot.src"
+                  :alt="shot.title"
+                  :class="{ portrait: showcase.portrait }"
+                  loading="lazy"
+                />
                 <span>{{ shot.title }}</span>
               </button>
             </div>
@@ -466,6 +471,10 @@ onUnmounted(() => {
   border-radius: 6px;
   display: block;
   background: #0b1220;
+}
+
+.thumb-item img.portrait {
+  object-fit: contain;
 }
 
 .thumb-item span {
