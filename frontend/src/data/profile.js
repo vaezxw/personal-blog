@@ -143,6 +143,61 @@ const projectsBase = [
         '低代码大屏与控制台：24 列自由栅格（react-grid-layout）+ @dnd-kit + ECharts 6 与 9 类大屏原子控件、4 套主题（含液态玻璃）及 11 模块 / 23 项 RBAC 权限；支持 remote-api / local-mock 双模式与 SCADA iframe 桥接',
         '配套后端（plant-station-3d-server）：NestJS 10 + Fastify 4 + Drizzle ORM + PostgreSQL + JWT 鉴权；通过 MQTT 订阅与 WebSocket 网关实时推送遥测，定时批量落库历史测点',
       ],
+      showcase: {
+        tagline: '无需专业三维建模软件，浏览器内完成工业 3D 工艺搭建、正交布管与 24 列数字孪生大屏发布',
+        intro:
+          'Plant Station 3D Studio 是一套面向燃气表智能制造、燃气输配调压、报警监控、水务换热与综合能源站的企业级三维数字孪生低代码平台。前端以命令式 Three.js 引擎与 React 18 状态层解耦，后端由 plant-station-3d-server（NestJS + Fastify + Drizzle + PostgreSQL + MQTT/WS）提供工程持久化、RBAC 鉴权与实时遥测流，同时也支持无后端的 local-mock 离线独立演示，并可通过 SCADA iframe postMessage 契约无缝嵌入现有监控宿主。',
+        highlights: [
+          {
+            title: '3D 工艺搭建工作台',
+            desc: '左侧 58 类工业/燃气表资产拖拽入场，支持地面射线直拖、轴向磁吸对齐、Q/W/E/R/P 变换、正交倒角自动布管、可配置做旧混凝土地坪与整站 .glb 导出。',
+          },
+          {
+            title: '24 列低代码大屏编排',
+            desc: '基于 react-grid-layout 与 @dnd-kit 实现悬浮卡片自由编排，内置 9 类原子控件与 ECharts 实时曲线，支持空白区鼠标穿透操控底层 3D 场景及设备双向联动。',
+          },
+          {
+            title: '高精度 PBR 资产与双模式',
+            desc: '程序化生成拉丝不锈钢、冲孔护网与灯带反射贴图；内置 21 款 Zenner 燃气表与 35 款重工业模型，支持自定义 .glb 上传及 remote-api / local-mock 一键切换。',
+          },
+          {
+            title: '企业级控制台与全栈遥测',
+            desc: '覆盖 11 个控制台模块与 23 项 RBAC 权限码；NestJS 后端通过 MQTT 订阅与 WebSocket 网关实时推流并按 3 秒批量写入 PostgreSQL 历史表。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/plant-station-3d/01-studio-3d.webp',
+            title: '3D 工艺搭建工作台',
+            caption: '左资产库、中 Three.js 实时画布、右属性与地坪检查器三栏协同，展示燃气输配调压撬、储罐、声光报警柱与正交工艺管网。',
+          },
+          {
+            src: '/projects/plant-station-3d/02-present-twin.webp',
+            title: '全屏数字孪生监视运行态',
+            caption: '去掉编辑边栏后的只读监控态：实时压力/流量 ECharts 曲线、安全报警监控、厂站指标卡与底部多视角巡检书签联动运行。',
+          },
+          {
+            src: '/projects/plant-station-3d/03-dashboard-24col.webp',
+            title: '24 列自由栅格大屏编排模式',
+            caption: '支持物料拖拽入卡、9 类原子控件配置、多套画布布局模板切换及点击 3D 设备联动专属详情卡片。',
+          },
+          {
+            src: '/projects/plant-station-3d/04-assets-3d.webp',
+            title: '58 类 3D 模型资产库（离屏 WebGL 缩略图）',
+            caption: '涵盖调压计量撬、旋风分离器、安全切断阀、超声波/膜式/罗茨燃气表与装配产线，支持悬停自转与本地 .glb 导入预览。',
+          },
+          {
+            src: '/projects/plant-station-3d/05-console-home.webp',
+            title: '企业级控制台与 RBAC 工作空间',
+            caption: '集厂站项目管理、已发布大屏中心、行业样板间、数据源与 SCADA 联调中心、用户角色权限于一体的后台入口。',
+          },
+          {
+            src: '/projects/plant-station-3d/06-zenner-meters.webp',
+            title: 'Blender 精细建模燃气表资产矩阵',
+            caption: '仓库内置 21 款 Zenner 物联网燃气表、超声波表、工商业表与波纹管配件 .glb 资产（Git LFS 管理），贴合工业现场还原。',
+          },
+        ],
+      },
     },
     en: {
       name: 'Plant Station 3D Studio · Industrial Digital Twin',
@@ -154,6 +209,61 @@ const projectsBase = [
         'Low-code dashboard & RBAC: 24-col grid (react-grid-layout) + @dnd-kit + ECharts 6 with 9 atomic widgets, 4 themes (incl. Liquid Glass), 11-module / 23-permission console, remote-api/local-mock dual mode, and SCADA iframe bridge',
         'Backend server (plant-station-3d-server): NestJS 10 + Fastify 4 + Drizzle ORM + PostgreSQL + JWT; MQTT broker ingestion and WebSocket telemetry gateway with batched history persistence',
       ],
+      showcase: {
+        tagline: 'Browser-native 3D industrial process composition, orthogonal piping, and 24-column digital twin publishing',
+        intro:
+          'Plant Station 3D Studio is a full-stack low-code 3D digital twin platform built for smart gas-meter manufacturing, pressure regulation stations, alarm monitoring, water heat-exchange, and integrated energy stations. An imperative Three.js engine stays decoupled from React 18 state for 60fps responsiveness, paired with plant-station-3d-server (NestJS, Fastify, Drizzle, PostgreSQL, MQTT/WebSocket) as well as offline local-mock mode and SCADA iframe bridge.',
+        highlights: [
+          {
+            title: '3D Process Studio Workbench',
+            desc: 'Drag in 58 industrial & meter assets with raycast ground dragging, axis snapping, Q/W/E/R/P transforms, chamfered orthogonal piping, configurable floor slabs, and .glb export.',
+          },
+          {
+            title: '24-Column Low-Code Dashboard',
+            desc: 'Floating overlay cards built on react-grid-layout and @dnd-kit with 9 atomic widgets and live ECharts curves; empty regions pass pointer events straight through to 3D orbit/picking.',
+          },
+          {
+            title: 'Procedural PBR & Dual-Mode Assets',
+            desc: 'Deterministic CanvasTexture brushed steel, perforated metal, and concrete surfaces; 21 Zenner gas-meter models + 35 heavy-industry GLBs plus custom .glb upload.',
+          },
+          {
+            title: 'Enterprise Console & Live Telemetry',
+            desc: '11 console modules guarded by 23 RBAC permissions; NestJS backend ingests MQTT topics, streams over WebSocket, and batches telemetry history into PostgreSQL every 3s.',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/plant-station-3d/01-studio-3d.webp',
+            title: '3D Process Studio Workbench',
+            caption: 'Asset library, Three.js viewport, and contextual inspector showing a gas pressure-regulating skid, buffer tank, alarm beacon, and orthogonal piping.',
+          },
+          {
+            src: '/projects/plant-station-3d/02-present-twin.webp',
+            title: 'Fullscreen Digital Twin Runtime',
+            caption: 'Clean read-only monitoring view with live ECharts pressure/flow curves, gas-leak alarms, KPI cards, and bottom camera bookmarks.',
+          },
+          {
+            src: '/projects/plant-station-3d/03-dashboard-24col.webp',
+            title: '24-Column Dashboard Composer',
+            caption: 'Drag-and-drop atomic widgets, template presets, and bidirectional click binding between 3D equipment tags and detail cards.',
+          },
+          {
+            src: '/projects/plant-station-3d/04-assets-3d.webp',
+            title: '58-Asset 3D Library with Offscreen Previews',
+            caption: 'Covers metering skids, cyclone separators, shut-off valves, ultrasonic/membrane/roots meters, and robotic lines with hover turntable previews.',
+          },
+          {
+            src: '/projects/plant-station-3d/05-console-home.webp',
+            title: 'Enterprise Console & RBAC Workspace',
+            caption: 'Unified management hub for station projects, published releases, industry presets, data sources, SCADA integration, and permissions.',
+          },
+          {
+            src: '/projects/plant-station-3d/06-zenner-meters.webp',
+            title: 'Blender-Crafted Zenner Gas Meter Models',
+            caption: '21 custom-modeled Zenner smart NB-IoT, ultrasonic, commercial meters, and corrugated hose fittings stored via Git LFS.',
+          },
+        ],
+      },
     },
   },
   {
@@ -172,6 +282,56 @@ const projectsBase = [
         '泳道规范治理：React 19 + Zustand v5 + @xyflow/react v12 泳道画布，支持 .git-workflow.json 流向拦截、merge-tree 无感冲突预检、一键重组 test 与 Patch-ID Hotfix 漏合回流',
         '双平台与自动更新：原生 TLS 对接 GitLab v4 / GitHub REST API（展示 MR/PR 与 CI 状态）；内置 Ed25519 验签在线更新与一键卸载，GitHub Actions 自动构建发布 .exe / .msi 安装包',
       ],
+      showcase: {
+        tagline: 'SourceTree 级精细提交操作 × 研发规范泳道治理，告别 test 环境污染与 Hotfix 漏合',
+        intro:
+          'Git Branch Studio 是基于 Tauri v2 与 Rust 打造的桌面端多仓库 Git 治理客户端。它把日常所需的本地/远端分支树、SVG 多轨 DAG 图谱与代码 Diff 对比，和团队级研发规范（如禁止 test 反向合入 main/release/feat、无感 merge-tree 冲突预检、一键重组 test 分支、基于 Patch-ID 的 Hotfix 漏合追踪与批量回流）融合在一个轻量桌面应用中，并内置自动快照回滚与 Ed25519 签名在线升级。',
+        highlights: [
+          {
+            title: 'Rust 异步内核与 Worktree 隔离',
+            desc: '基于 tokio 调度原生 Git CLI 并按仓库粒度加写锁；冲突预检、重组 test 与批量 cherry-pick 均在隔离临时 Worktree 中完成，不打断当前工作区开发。',
+          },
+          {
+            title: '泳道流向拦截与安全快照',
+            desc: '通过 .git-workflow.json 将分支分道到 main / release / test / feat / hotfix / custom，拖线合并自动校验方向规范，重型操作前自动保留 refs/gbs-backup/* 快照。',
+          },
+          {
+            title: 'Hotfix 漏合与跨仓联动',
+            desc: '基于 git log --cherry-pick Patch-ID 精准扫描 hotfix 缺失补丁并一键批量回流；多仓总览支持项目分组、Junction 递归扫描、批量 Fetch 与跨仓联动建分支。',
+          },
+          {
+            title: 'GitLab / GitHub 协同与自动升级',
+            desc: 'Token 加密存入 Windows Credential Manager，卡片直显 MR/PR 与 CI 状态；集成 tauri-plugin-updater 与 GitHub Actions 自动构建 .exe / .msi 发布包。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/git-branch-studio/01-swimlane-canvas.webp',
+            title: '业务泳道拓扑画布与流向拦截',
+            caption: '按生产主干、发版封版、集成测试、迭代修复与客户定制自动分泳道；支持拖线无感冲突预检、右侧提交与改动抽屉及 MR/CI 状态角标。',
+          },
+          {
+            src: '/projects/git-branch-studio/02-tree-workbench.webp',
+            title: '树形列表工作台与 SVG 多轨 DAG 图谱',
+            caption: '左栏区分本地与远端分支及待推/待拉计数，右上渲染全仓彩色分支轨线，右下支持统一 Diff 与完整文件内容双模对比及暂存提交。',
+          },
+          {
+            src: '/projects/git-branch-studio/03-hotfix-tracker.webp',
+            title: 'Hotfix 补丁漏合追踪与批量回流中心',
+            caption: '基于 Git Patch-ID 自动识别遗漏热修复的目标分支（release / custom 等），勾选后可在隔离 Worktree 一键批量 cherry-pick 并推送提 MR。',
+          },
+          {
+            src: '/projects/git-branch-studio/04-multi-repo-overview.webp',
+            title: '多仓库总览看板与项目分组',
+            caption: '支持按业务线分组管理多项目仓库，实时展示当前分支、未提交改动、Hotfix 缺口，支持递归扫描（含 Junction）批量 Fetch 与跨仓建同名分支。',
+          },
+          {
+            src: '/projects/git-branch-studio/05-home-liquid-glass.webp',
+            title: 'iOS 27 液态玻璃主题首页与演示入口',
+            caption: '支持浅色、深色、跟随系统与液态玻璃四套外观及自定义强调色，内置版本在线检查更新与独立客户端卸载工具。',
+          },
+        ],
+      },
     },
     en: {
       name: 'Git Branch Studio',
@@ -183,6 +343,56 @@ const projectsBase = [
         'Swimlane governance: React 19 + Zustand v5 + @xyflow/react v12 canvas with .git-workflow.json rules, merge-tree conflict preflight, safe test rebuild, and Patch-ID hotfix cherry-pick backfill',
         'Platform & updater: native-TLS GitLab v4 / GitHub REST integration (MR/PR & CI status), Ed25519-signed in-app auto-updater, built-in uninstaller, and GitHub Actions .exe / .msi releases',
       ],
+      showcase: {
+        tagline: 'SourceTree-grade commit control meets team swimlane governance — preventing test pollution and missed hotfixes',
+        intro:
+          'Git Branch Studio is a lightweight desktop multi-repo Git governance client built with Tauri v2 and Rust. It unifies daily local/remote branch trees, SVG multi-lane DAG graphs, and dual-mode Diff inspection with workflow swimlane guardrails, conflict-free merge-tree preflight, safe test branch rebuilding, Patch-ID hotfix backfill, automatic safety snapshots, and Ed25519-verified auto-updates.',
+        highlights: [
+          {
+            title: 'Async Rust Core & Worktree Isolation',
+            desc: 'Schedules native Git CLI via tokio with per-repo write mutexes; preflights, test rebuilds, and batch cherry-picks run inside isolated Worktrees without disturbing active edits.',
+          },
+          {
+            title: 'Swimlane Guardrails & Safety Snapshots',
+            desc: 'Organizes branches into main / release / test / feat / hotfix / custom lanes via .git-workflow.json, blocks forbidden merges like test -> main, and snapshots refs/gbs-backup/* before heavy ops.',
+          },
+          {
+            title: 'Hotfix Backfill & Multi-Repo Sync',
+            desc: 'Uses git log --cherry-pick Patch-ID analysis to spot missing hotfixes across release and customer branches; supports recursive repo scan (including Windows Junctions), batch Fetch, and linked branch creation.',
+          },
+          {
+            title: 'GitLab / GitHub & Signed Auto-Updates',
+            desc: 'Stores API tokens in Windows Credential Manager via keyring, displays live MR/PR & CI badges, and ships .exe / .msi installers via GitHub Actions with tauri-plugin-updater.',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/git-branch-studio/01-swimlane-canvas.webp',
+            title: 'Workflow Swimlane Canvas & Guardrails',
+            caption: 'Visualizes main, release, integration, feature/hotfix, and customer lanes with drag-to-merge conflict preflight, commit drawer, and live MR/CI badges.',
+          },
+          {
+            src: '/projects/git-branch-studio/02-tree-workbench.webp',
+            title: 'Tree Workbench & Multi-Lane SVG DAG Graph',
+            caption: 'Local/remote branch trees with ahead/behind indicators, colored SVG commit graph, and dual-mode unified Diff / full-file viewer.',
+          },
+          {
+            src: '/projects/git-branch-studio/03-hotfix-tracker.webp',
+            title: 'Hotfix Patch-ID Tracker & Batch Backfill',
+            caption: 'Detects unmerged hotfix patches across release and customer branches and executes isolated Worktree batch cherry-picks in one click.',
+          },
+          {
+            src: '/projects/git-branch-studio/04-multi-repo-overview.webp',
+            title: 'Multi-Repo Overview & Project Groups',
+            caption: 'Monitor branch states, dirty changes, and hotfix gaps across grouped repos with batch Fetch and synchronized cross-repo branching.',
+          },
+          {
+            src: '/projects/git-branch-studio/05-home-liquid-glass.webp',
+            title: 'Liquid Glass Home & Theme Engine',
+            caption: 'Light, dark, system, and iOS 27 Liquid Glass themes with custom accent colors, in-app signed updater, and built-in uninstaller.',
+          },
+        ],
+      },
     },
   },
   {
@@ -608,6 +818,7 @@ export function getProjects(locale = 'zh') {
       name: text.name,
       summary: text.summary,
       bullets: text.bullets,
+      showcase: text.showcase || null,
     }
   })
 }

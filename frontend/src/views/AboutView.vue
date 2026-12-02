@@ -119,6 +119,28 @@
             <span class="period mono">{{ project.period }}</span>
           </header>
           <p class="project-summary">{{ project.summary }}</p>
+          <button
+            v-if="project.showcase?.gallery?.length"
+            type="button"
+            class="project-preview-trigger"
+            @click.stop="openShowcase(project.id)"
+          >
+            <img
+              :src="project.showcase.gallery[0].src"
+              :alt="project.showcase.gallery[0].title || project.name"
+              class="project-preview-thumb"
+              loading="lazy"
+            />
+            <div class="project-preview-meta">
+              <span class="preview-badge mono">
+                {{ t('about.showcaseCount', { count: project.showcase.gallery.length }) }}
+              </span>
+              <span class="preview-title">
+                {{ project.showcase.gallery[0].title || t('about.showcaseCardHint') }}
+              </span>
+              <span class="preview-hint">{{ t('about.showcaseCardHint') }} ↗</span>
+            </div>
+          </button>
           <ul class="project-bullets">
             <li v-for="(b, i) in project.bullets" :key="i">{{ b }}</li>
           </ul>
@@ -134,7 +156,16 @@
               {{ techById[tid]?.name || tid }}
             </button>
           </div>
-          <div v-if="project.url || project.repo || project.download || project.plugin" class="project-links">
+          <div
+            v-if="project.showcase || project.url || project.repo || project.download || project.plugin"
+            class="project-links"
+          >
+            <button
+              v-if="project.showcase"
+              type="button"
+              class="showcase-link-btn"
+              @click.stop="openShowcase(project.id)"
+            >{{ t('about.showcaseOpen') }}</button>
             <a
               v-if="project.plugin"
               :href="project.plugin"
@@ -168,6 +199,11 @@
       </div>
     </div>
 
+    <ProjectShowcaseModal
+      :project="activeShowcaseProject"
+      :tech-by-id="techById"
+      @close="closeShowcase"
+    />
   </section>
 </template>
 
@@ -175,6 +211,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useLocale } from '../composables/useLocale.js'
 import AboutShareBar from '../components/AboutShareBar.vue'
+import ProjectShowcaseModal from '../components/ProjectShowcaseModal.vue'
 import ResumeStudio from '../components/resume/ResumeStudio.vue'
 
 const {
@@ -188,9 +225,24 @@ const {
 } = useLocale()
 
 const resumeStudioOpen = ref(false)
+const activeShowcaseId = ref('')
 const selectedTech = ref('')
 const selectedProject = ref('')
 const activeCategory = ref('')
+
+const activeShowcaseProject = computed(() => {
+  if (!activeShowcaseId.value) return null
+  const found = projects.value.find((p) => p.id === activeShowcaseId.value)
+  return found?.showcase ? found : null
+})
+
+function openShowcase(id) {
+  activeShowcaseId.value = id
+}
+
+function closeShowcase() {
+  activeShowcaseId.value = ''
+}
 
 const techById = computed(() =>
   Object.fromEntries(techStack.value.map((item) => [item.id, item])),
@@ -260,7 +312,10 @@ function onDocumentClick(event) {
     el.closest('.about-share') ||
     el.closest('.long-mask') ||
     el.closest('.resume-entry') ||
-    el.closest('.studio-root')
+    el.closest('.studio-root') ||
+    el.closest('.showcase-mask') ||
+    el.closest('.project-preview-trigger') ||
+    el.closest('.showcase-link-btn')
   ) {
     return
   }
@@ -629,6 +684,65 @@ onUnmounted(() => {
   color: var(--prose-ink);
 }
 
+.project-preview-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem;
+  margin: 0 0 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--stat-bg);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.project-preview-trigger:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--stat-bg));
+  transform: translateY(-1px);
+}
+
+.project-preview-thumb {
+  width: 96px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #0b1220;
+  border: 1px solid var(--line);
+}
+
+.project-preview-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.preview-badge {
+  font-size: 0.68rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.preview-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
 .project-bullets {
   margin: 0 0 0.85rem;
   padding-left: 1rem;
@@ -663,6 +777,8 @@ onUnmounted(() => {
 
 .project-links {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
   font-size: 0.85rem;
 }
@@ -671,6 +787,23 @@ onUnmounted(() => {
   color: var(--accent);
   text-decoration: none;
   font-weight: 600;
+}
+
+.showcase-link-btn {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.16rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.showcase-link-btn:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 @media (max-width: 640px) {
