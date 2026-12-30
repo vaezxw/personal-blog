@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d18"/>
+      <stop offset="55%" stop-color="#0c1526"/>
+      <stop offset="100%" stop-color="#09111f"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13223b"/>
+      <stop offset="100%" stop-color="#0f1b2e"/>
+    </linearGradient>
+    <linearGradient id="cardTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e2a2f"/>
+      <stop offset="100%" stop-color="#0b1f24"/>
+    </linearGradient>
+    <linearGradient id="cardIndigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1b3a"/>
+      <stop offset="100%" stop-color="#14142b"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <style>
+      .t { font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif; }
+      .m { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+
+  <!-- 顶部标题栏 -->
+  <rect x="36" y="28" width="1128" height="64" rx="14" fill="rgba(15,23,42,0.85)" stroke="rgba(56,189,248,0.28)" stroke-width="1.2"/>
+  <rect x="36" y="28" width="6" height="64" rx="3" fill="url(#accentGrad)"/>
+  <text x="60" y="57" class="t" font-size="22" font-weight="700" fill="#f1f5f9">Plant Station 3D Studio · 全栈系统分层架构图</text>
+  <text x="60" y="79" class="t" font-size="12.5" fill="#94a3b8">React 18 + Three.js 命令式内核 · Blender 4.5 + KTX2/Meshopt 资产管线 · NestJS + Fastify + Drizzle + PG16 · MQTT/WS 实时遥测</text>
+  <rect x="1008" y="45" width="136" height="30" rx="15" fill="rgba(45,212,191,0.14)" stroke="rgba(45,212,191,0.45)"/>
+  <text x="1076" y="65" class="m" font-size="12" font-weight="600" fill="#5eead4" text-anchor="middle">FULL-STACK ARCH</text>
+
+  <!-- 左半区：前端 Studio -->
+  <rect x="36" y="112" width="548" height="444" rx="16" fill="rgba(15,23,42,0.62)" stroke="rgba(56,189,248,0.26)" stroke-width="1.2"/>
+  <text x="58" y="142" class="t" font-size="15" font-weight="700" fill="#38bdf8">前端工程 · plant-station-3d-studio</text>
+  <text x="562" y="141" class="m" font-size="11" fill="#64748b" text-anchor="end">Vite 5 · TypeScript · Tailwind</text>
+
+  <!-- 视图与路由层 -->
+  <rect x="56" y="158" width="508" height="78" rx="10" fill="url(#cardBlue)" stroke="rgba(56,189,248,0.3)"/>
+  <text x="72" y="180" class="t" font-size="12.5" font-weight="700" fill="#e2e8f0">视图与路由层 (React 18 + HashRouter + RBAC 守卫)</text>
+  <g transform="translate(72,192)">
+    <rect x="0" y="0" width="114" height="32" rx="7" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+    <text x="57" y="20" class="t" font-size="11.5" fill="#bae6fd" text-anchor="middle">11 模块控制台</text>
+    <rect x="122" y="0" width="114" height="32" rx="7" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+    <text x="179" y="20" class="t" font-size="11.5" fill="#bae6fd" text-anchor="middle">3D 搭建工作台</text>
+    <rect x="244" y="0" width="114" height="32" rx="7" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+    <text x="301" y="20" class="t" font-size="11.5" fill="#bae6fd" text-anchor="middle">24 列低代码大屏</text>
+    <rect x="366" y="0" width="110" height="32" rx="7" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+    <text x="421" y="20" class="t" font-size="11.5" fill="#bae6fd" text-anchor="middle">独立运行/嵌入</text>
+  </g>
+
+  <!-- 状态与持久化层 -->
+  <rect x="56" y="254" width="508" height="72" rx="10" fill="url(#cardBlue)" stroke="rgba(129,140,248,0.35)"/>
+  <text x="72" y="276" class="t" font-size="12.5" font-weight="700" fill="#e2e8f0">状态与缓存层 (7 × Zustand Store + IndexedDB)</text>
+  <text x="72" y="299" class="m" font-size="11" fill="#a5b4fc">Auth · Rbac · Project(50步撤销) · Editor · Publish · CardTemplate · Telemetry</text>
+  <text x="72" y="316" class="t" font-size="11" fill="#94a3b8">idb-keyval 本地草稿与 GLB 版本缓存 · ProjectSchema v2 纯 JSON 契约 · 4 套主题 Token</text>
+
+  <!-- Three.js 命令式渲染引擎 -->
+  <rect x="56" y="344" width="508" height="122" rx="10" fill="url(#cardTeal)" stroke="rgba(45,212,191,0.4)"/>
+  <text x="72" y="366" class="t" font-size="12.5" font-weight="700" fill="#5eead4">命令式 3D 与协议内核 (与 React 解耦 · 60fps 主循环)</text>
+  <g transform="translate(72,380)">
+    <rect x="0" y="0" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.35)"/>
+    <text x="76" y="21" class="m" font-size="11" fill="#ccfbf1" text-anchor="middle">SceneCore (AgX/LOD)</text>
+    <rect x="162" y="0" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.35)"/>
+    <text x="238" y="21" class="m" font-size="11" fill="#ccfbf1" text-anchor="middle">StaticBatchManager</text>
+    <rect x="324" y="0" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.35)"/>
+    <text x="400" y="21" class="m" font-size="11" fill="#ccfbf1" text-anchor="middle">PipeSystem (GLSL流)</text>
+    <rect x="0" y="42" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.35)"/>
+    <text x="76" y="63" class="m" font-size="11" fill="#ccfbf1" text-anchor="middle">AssetManager(KTX2)</text>
+    <rect x="162" y="42" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.35)"/>
+    <text x="238" y="63" class="m" font-size="11" fill="#ccfbf1" text-anchor="middle">MaterialLibrary(PBR)</text>
+    <rect x="324" y="42" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.35)"/>
+    <text x="400" y="63" class="m" font-size="11" fill="#ccfbf1" text-anchor="middle">ScadaBridge v1.0</text>
+  </g>
+
+  <!-- 双模适配 & SCADA -->
+  <rect x="56" y="482" width="248" height="54" rx="9" fill="rgba(15,23,42,0.85)" stroke="rgba(251,191,36,0.35)"/>
+  <text x="180" y="505" class="t" font-size="12" font-weight="600" fill="#fde68a" text-anchor="middle">双模 API 适配器</text>
+  <text x="180" y="523" class="m" font-size="10.5" fill="#94a3b8" text-anchor="middle">remote-api ⇄ local-mock</text>
+
+  <rect x="316" y="482" width="248" height="54" rx="9" fill="rgba(15,23,42,0.85)" stroke="rgba(244,114,182,0.35)"/>
+  <text x="440" y="505" class="t" font-size="12" font-weight="600" fill="#fbcfe8" text-anchor="middle">外部 SCADA iframe 桥接</text>
+  <text x="440" y="523" class="m" font-size="10.5" fill="#94a3b8" text-anchor="middle">postMessage 遥测/告警/聚焦</text>
+
+  <!-- 内部垂直箭头 -->
+  <line x1="310" y1="236" x2="310" y2="253" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrSky)"/>
+  <line x1="310" y1="326" x2="310" y2="343" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arrTeal)"/>
+  <line x1="180" y1="466" x2="180" y2="481" stroke="#fbbf24" stroke-width="1.4" marker-end="url(#arrAmber)"/>
+
+  <!-- 前后端通讯连接 -->
+  <line x1="584" y1="290" x2="616" y2="290" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrSky)" marker-start="url(#arrSky)"/>
+  <text x="600" y="276" class="m" font-size="9.5" fill="#7dd3fc" text-anchor="middle">REST</text>
+  <line x1="584" y1="418" x2="616" y2="418" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)"/>
+  <text x="600" y="404" class="m" font-size="9.5" fill="#5eead4" text-anchor="middle">WS</text>
+
+  <!-- 右半区：后端 Server -->
+  <rect x="616" y="112" width="548" height="444" rx="16" fill="rgba(15,23,42,0.62)" stroke="rgba(129,140,248,0.3)" stroke-width="1.2"/>
+  <text x="638" y="142" class="t" font-size="15" font-weight="700" fill="#a5b4fc">后端服务 · plant-station-3d-server</text>
+  <text x="1142" y="141" class="m" font-size="11" fill="#64748b" text-anchor="end">NestJS 10 · Fastify 4 · Node 20</text>
+
+  <!-- 网关中间件层 -->
+  <rect x="636" y="158" width="508" height="68" rx="10" fill="url(#cardIndigo)" stroke="rgba(129,140,248,0.38)"/>
+  <text x="652" y="180" class="t" font-size="12.5" font-weight="700" fill="#e2e8f0">接入与安全层 (FastifyAdapter + Global Guards)</text>
+  <text x="652" y="201" class="m" font-size="10.8" fill="#c7d2fe">Brotli/Gzip · 弱 ETag/304 · RateLimit · 50MB Multipart · JwtAuth + PermsGuard</text>
+  <text x="652" y="217" class="t" font-size="10.8" fill="#94a3b8">OpenAPI 3.1 / Scalar 在线接口文档 · 异步 bcrypt · 站区数据域隔离 · /health/ready</text>
+
+  <!-- 7 大业务模块 -->
+  <rect x="636" y="244" width="508" height="122" rx="10" fill="url(#cardIndigo)" stroke="rgba(129,140,248,0.35)"/>
+  <text x="652" y="266" class="t" font-size="12.5" font-weight="700" fill="#e2e8f0">7 大业务领域模块 (src/modules)</text>
+  <g transform="translate(652,280)">
+    <rect x="0" y="0" width="113" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(129,140,248,0.35)"/>
+    <text x="56" y="21" class="t" font-size="11.2" fill="#e0e7ff" text-anchor="middle">Auth / SSO 鉴权</text>
+    <rect x="121" y="0" width="113" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(129,140,248,0.35)"/>
+    <text x="177" y="21" class="t" font-size="11.2" fill="#e0e7ff" text-anchor="middle">RBAC 23 权限码</text>
+    <rect x="242" y="0" width="113" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(129,140,248,0.35)"/>
+    <text x="298" y="21" class="t" font-size="11.2" fill="#e0e7ff" text-anchor="middle">Project 乐观锁</text>
+    <rect x="363" y="0" width="113" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(129,140,248,0.35)"/>
+    <text x="419" y="21" class="t" font-size="11.2" fill="#e0e7ff" text-anchor="middle">Scene 发布版本</text>
+    <rect x="0" y="42" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(129,140,248,0.35)"/>
+    <text x="76" y="63" class="t" font-size="11.2" fill="#e0e7ff" text-anchor="middle">CardTemplate 卡片模板</text>
+    <rect x="162" y="42" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.4)"/>
+    <text x="238" y="63" class="t" font-size="11.2" fill="#99f6e4" text-anchor="middle">Asset &amp; Meshopt 自动优化</text>
+    <rect x="324" y="42" width="152" height="34" rx="7" fill="rgba(15,23,42,0.75)" stroke="rgba(45,212,191,0.4)"/>
+    <text x="400" y="63" class="t" font-size="11.2" fill="#99f6e4" text-anchor="middle">Telemetry MQTT/WS 网关</text>
+  </g>
+
+  <!-- 实时遥测治理 -->
+  <rect x="636" y="384" width="508" height="66" rx="10" fill="url(#cardTeal)" stroke="rgba(45,212,191,0.38)"/>
+  <text x="652" y="406" class="t" font-size="12.5" font-weight="700" fill="#5eead4">遥测与时序数据引擎 (MQTT Broker + WS 实时广播)</text>
+  <text x="652" y="428" class="t" font-size="11" fill="#cbd5e1">动态 Broker 配置 · 网关多设备拆解 · 30s 心跳与背压 · ?pointIds= 按需订阅 · COV 死区 + 3s 批入库</text>
+
+  <!-- 存储层 -->
+  <rect x="636" y="468" width="248" height="68" rx="9" fill="rgba(15,23,42,0.88)" stroke="rgba(56,189,248,0.4)"/>
+  <text x="760" y="492" class="t" font-size="12" font-weight="700" fill="#7dd3fc" text-anchor="middle">PostgreSQL 16 (Drizzle ORM)</text>
+  <text x="760" y="511" class="m" font-size="10.2" fill="#94a3b8" text-anchor="middle">11 表 · date_bin 降采样 · 30天清理</text>
+  <text x="760" y="526" class="t" font-size="10.2" fill="#64748b" text-anchor="middle">免库降级：local-json 原子快照</text>
+
+  <rect x="896" y="468" width="248" height="68" rx="9" fill="rgba(15,23,42,0.88)" stroke="rgba(251,191,36,0.4)"/>
+  <text x="1020" y="492" class="t" font-size="12" font-weight="700" fill="#fde68a" text-anchor="middle">阿里云 OSS + 本地回退</text>
+  <text x="1020" y="511" class="m" font-size="10.2" fill="#94a3b8" text-anchor="middle">自定义 GLB 上传直链托管</text>
+  <text x="1020" y="526" class="t" font-size="10.2" fill="#64748b" text-anchor="middle">sys_media_files 数据库自愈</text>
+
+  <line x1="890" y1="226" x2="890" y2="243" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arrSky)"/>
+  <line x1="890" y1="366" x2="890" y2="383" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arrTeal)"/>
+  <line x1="760" y1="450" x2="760" y2="467" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arrSky)"/>
+  <line x1="1020" y1="450" x2="1020" y2="467" stroke="#fbbf24" stroke-width="1.4" marker-end="url(#arrAmber)"/>
+
+  <!-- 底部栏：离线 3D 资产管线 + 关键实测指标 -->
+  <rect x="36" y="574" width="668" height="146" rx="14" fill="rgba(15,23,42,0.78)" stroke="rgba(249,115,22,0.34)" stroke-width="1.2"/>
+  <text x="58" y="602" class="t" font-size="14" font-weight="700" fill="#fdba74">离线写实 3D 资产与 CDN 分发管线 (manifest v8 · 58 项资产)</text>
+  <g transform="translate(58,618)">
+    <rect x="0" y="0" width="142" height="58" rx="9" fill="rgba(249,115,22,0.12)" stroke="rgba(249,115,22,0.4)"/>
+    <text x="71" y="25" class="t" font-size="12" font-weight="600" fill="#fed7aa" text-anchor="middle">Blender 4.5 建模</text>
+    <text x="71" y="44" class="t" font-size="10.2" fill="#cbd5e1" text-anchor="middle">35 工业 + 21 燃气表</text>
+    <line x1="142" y1="29" x2="160" y2="29" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+    <rect x="162" y="0" width="142" height="58" rx="9" fill="rgba(249,115,22,0.12)" stroke="rgba(249,115,22,0.4)"/>
+    <text x="233" y="25" class="t" font-size="12" font-weight="600" fill="#fed7aa" text-anchor="middle">Cycles AO 烘焙</text>
+    <text x="233" y="44" class="t" font-size="10.2" fill="#cbd5e1" text-anchor="middle">UVMap_AO · 零穿模</text>
+    <line x1="304" y1="29" x2="322" y2="29" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+    <rect x="324" y="0" width="142" height="58" rx="9" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.4)"/>
+    <text x="395" y="25" class="t" font-size="12" font-weight="600" fill="#99f6e4" text-anchor="middle">KTX2 + Meshopt</text>
+    <text x="395" y="44" class="t" font-size="10.2" fill="#cbd5e1" text-anchor="middle">ETC1S/UASTC · 0 Draco</text>
+    <line x1="466" y1="29" x2="484" y2="29" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arrTeal)"/>
+
+    <rect x="486" y="0" width="138" height="58" rx="9" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.4)"/>
+    <text x="555" y="25" class="t" font-size="12" font-weight="600" fill="#bae6fd" text-anchor="middle">OSS 增量托管</text>
+    <text x="555" y="44" class="t" font-size="10.2" fill="#cbd5e1" text-anchor="middle">57 WebP + 自动回退</text>
+  </g>
+  <text x="58" y="702" class="t" font-size="11" fill="#94a3b8">严格契约：1 unit = 1m · Port_&lt;id&gt; 端口规范 · mat:studioTex* 铭牌保护 · Nginx 预压缩 + 窄带优先级调度</text>
+
+  <!-- 右下：实测性能卡片 -->
+  <rect x="720" y="574" width="444" height="146" rx="14" fill="rgba(15,23,42,0.78)" stroke="rgba(45,212,191,0.34)" stroke-width="1.2"/>
+  <text x="742" y="602" class="t" font-size="14" font-weight="700" fill="#5eead4">关键工程实测指标</text>
+  <g transform="translate(742,616)">
+    <rect x="0" y="0" width="194" height="42" rx="8" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.28)"/>
+    <text x="12" y="20" class="m" font-size="14" font-weight="700" fill="#5eead4">-58.2%</text>
+    <text x="82" y="20" class="t" font-size="11" fill="#cbd5e1">Draw Call</text>
+    <text x="12" y="35" class="t" font-size="10" fill="#94a3b8">819 DC → 342 DC (37设备)</text>
+
+    <rect x="206" y="0" width="194" height="42" rx="8" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.28)"/>
+    <text x="218" y="20" class="m" font-size="14" font-weight="700" fill="#7dd3fc">-74.9%</text>
+    <text x="288" y="20" class="t" font-size="11" fill="#cbd5e1">目录压缩</text>
+    <text x="218" y="35" class="t" font-size="10" fill="#94a3b8">21.6 KB → 5.4 KB (Gzip)</text>
+
+    <rect x="0" y="50" width="194" height="42" rx="8" fill="rgba(129,140,248,0.1)" stroke="rgba(129,140,248,0.28)"/>
+    <text x="12" y="70" class="m" font-size="14" font-weight="700" fill="#a5b4fc">40 ms</text>
+    <text x="68" y="70" class="t" font-size="11" fill="#cbd5e1">24h 时序查询</text>
+    <text x="12" y="85" class="t" font-size="10" fill="#94a3b8">88 万行 PG16 date_bin</text>
+
+    <rect x="206" y="50" width="194" height="42" rx="8" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.28)"/>
+    <text x="218" y="70" class="m" font-size="14" font-weight="700" fill="#fde68a">75-85%</text>
+    <text x="284" y="70" class="t" font-size="11" fill="#cbd5e1">显存直降</text>
+    <text x="218" y="85" class="t" font-size="10" fill="#94a3b8">KTX2 GPU 纹理硬件压缩</text>
+  </g>
+</svg>

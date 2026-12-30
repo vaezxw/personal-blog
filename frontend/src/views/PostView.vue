@@ -1,34 +1,39 @@
 <template>
+  <div v-if="post" class="reading-progress" :style="{ width: `${readProgress}%` }" aria-hidden="true"></div>
   <article class="article article-with-toc" v-if="post" :class="{ 'toc-open': tocOpen && tocTree.length }">
     <div
       class="article-layout"
       :class="{ 'has-toc': tocTree.length }"
     >
       <div class="article-main">
-    <header class="post-header">
-      <RouterLink
-        v-if="post.authorUsername"
-        class="person-chip"
-        :to="{ name: 'user', params: { username: post.authorUsername } }"
-      >
-        <span class="person-avatar" aria-hidden="true">
-          <img v-if="post.authorAvatarUrl" :src="post.authorAvatarUrl" alt="" />
-          <template v-else>{{ authorLetter }}</template>
-        </span>
-        <span class="person-text">
-          <strong class="person-name">{{ post.authorUsername }}</strong>
-          <time class="person-sub" :datetime="post.createdAt">{{ formatDate(post.createdAt) }}</time>
-        </span>
-      </RouterLink>
-      <p v-else class="eyebrow">
-        <time :datetime="post.createdAt">{{ formatDate(post.createdAt) }}</time>
-      </p>
-      <h1>
-        {{ post.title }}
-        <span v-if="post.repostOf" class="vis-badge">{{ t('post.repostBadge') }}</span>
-        <span v-if="post.visibility === 'friends'" class="vis-badge">{{ t('post.badgeFriends') }}</span>
-        <span v-else-if="post.visibility === 'private'" class="vis-badge private">{{ t('post.badgePrivate') }}</span>
-      </h1>
+    <header class="post-header post-hero-card">
+      <div class="post-hero-wave" aria-hidden="true"></div>
+      <div class="post-hero-body">
+        <RouterLink
+          v-if="post.authorUsername"
+          class="person-chip"
+          :to="{ name: 'user', params: { username: post.authorUsername } }"
+        >
+          <span class="person-avatar" aria-hidden="true">
+            <img v-if="post.authorAvatarUrl" :src="post.authorAvatarUrl" alt="" />
+            <template v-else>{{ authorLetter }}</template>
+          </span>
+          <span class="person-text">
+            <strong class="person-name">{{ post.authorUsername }}</strong>
+            <time class="person-sub" :datetime="post.createdAt">{{ formatDate(post.createdAt) }}</time>
+          </span>
+        </RouterLink>
+        <p v-else class="eyebrow">
+          <time :datetime="post.createdAt">{{ formatDate(post.createdAt) }}</time>
+        </p>
+        <h1>
+          {{ post.title }}
+          <span v-if="post.repostOf" class="vis-badge">{{ t('post.repostBadge') }}</span>
+          <span v-if="post.visibility === 'friends'" class="vis-badge">{{ t('post.badgeFriends') }}</span>
+          <span v-else-if="post.visibility === 'private'" class="vis-badge private">{{ t('post.badgePrivate') }}</span>
+        </h1>
+        <p v-if="post.excerpt" class="post-summary-box">{{ post.excerpt }}</p>
+      </div>
     </header>
 
     <div id="likes" class="engage-bar" :class="{ flash: highlightTarget === 'likes' }">
@@ -520,6 +525,14 @@ const comments = ref([])
 const commentsLoading = ref(true)
 const commentsError = ref('')
 const currentUser = ref(getStoredUser())
+const readProgress = ref(0)
+function updateReadProgress() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  const doc = document.documentElement
+  const total = Math.max(1, doc.scrollHeight - window.innerHeight)
+  const pct = Math.min(100, Math.max(0, (window.scrollY / total) * 100))
+  readProgress.value = Number(pct.toFixed(1))
+}
 const commentInputRef = ref(null)
 const commentText = ref('')
 const commentBusy = ref(false)
@@ -687,6 +700,55 @@ function syncTocToViewport() {
   }
 }
 
+function enhanceMacCodeBlocks(root) {
+  const blocks = root.querySelectorAll('pre')
+  for (const pre of blocks) {
+    if (pre.classList.contains('mermaid') || pre.closest('.code-mac-wrap')) continue
+    const code = pre.querySelector('code')
+    const langMatch = (code?.className || '').match(/language-([\w+-]+)/i)
+    const lang = langMatch ? langMatch[1].toUpperCase() : 'CODE'
+
+    const wrap = document.createElement('div')
+    wrap.className = 'code-mac-wrap'
+
+    const bar = document.createElement('div')
+    bar.className = 'code-mac-bar'
+
+    const dots = document.createElement('span')
+    dots.className = 'code-mac-dots'
+    dots.setAttribute('aria-hidden', 'true')
+    dots.innerHTML = '<i></i><i></i><i></i>'
+
+    const label = document.createElement('span')
+    label.className = 'code-mac-lang'
+    label.textContent = lang
+
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'code-mac-copy'
+    btn.textContent = '复制'
+    btn.addEventListener('click', async () => {
+      const text = code ? code.innerText : pre.innerText
+      try {
+        await navigator.clipboard.writeText(text)
+        btn.textContent = '已复制 ✓'
+        btn.classList.add('copied')
+        setTimeout(() => {
+          btn.textContent = '复制'
+          btn.classList.remove('copied')
+        }, 1600)
+      } catch {
+        btn.textContent = '复制失败'
+        setTimeout(() => { btn.textContent = '复制' }, 1400)
+      }
+    })
+
+    bar.append(dots, label, btn)
+    pre.parentNode?.insertBefore(wrap, pre)
+    wrap.append(bar, pre)
+  }
+}
+
 async function refreshProseExtras() {
   await nextTick()
   await nextTick()
@@ -697,6 +759,7 @@ async function refreshProseExtras() {
   }
   const items = collectHeadings(root)
   tocTree.value = items.length >= 2 ? buildTocTree(items) : []
+  enhanceMacCodeBlocks(root)
   await renderMermaidBlocks(root)
 }
 
@@ -1127,6 +1190,8 @@ onMounted(() => {
   load()
   nativeShareAvailable.value = canUseNativeShare()
   document.addEventListener('pointerdown', onShareDocPointer)
+  window.addEventListener('scroll', updateReadProgress, { passive: true })
+  updateReadProgress()
   syncTocToViewport()
   if (typeof window !== 'undefined') {
     tocMq = window.matchMedia(TOC_MQ)
@@ -1136,6 +1201,7 @@ onMounted(() => {
 })
 
 onActivated(() => {
+  updateReadProgress()
   if (!postReady.value) return
   if (post.value?.slug === props.slug) {
     load({ soft: true, force: false })
@@ -1144,6 +1210,7 @@ onActivated(() => {
 
 onUnmounted(() => {
   document.removeEventListener('pointerdown', onShareDocPointer)
+  window.removeEventListener('scroll', updateReadProgress)
   if (shareHintTimer) clearTimeout(shareHintTimer)
   if (highlightTimer) clearTimeout(highlightTimer)
   if (tocMq) {
@@ -1173,6 +1240,47 @@ watch(
 
 .post-header h1 {
   margin: 0.85rem 0 0;
+}
+
+.post-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 1.65rem 1.75rem 2rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 70% 110% at 95% 0%, var(--accent-soft), transparent 62%),
+    radial-gradient(ellipse 55% 95% at 0% 100%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 60%),
+    var(--surface-solid);
+  box-shadow: var(--shadow);
+}
+
+.post-hero-wave {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -22px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+
+.post-hero-body {
+  position: relative;
+  z-index: 1;
+}
+
+.post-summary-box {
+  margin: 0.95rem 0 0;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--prose-ink);
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
 
 .person-chip {
@@ -1251,7 +1359,7 @@ watch(
   align-items: center;
   gap: 0.65rem 0.85rem;
   margin: 1rem 0 1.5rem;
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .engage-meta {
@@ -1747,7 +1855,7 @@ watch(
 
 .comments {
   margin-top: 2.5rem;
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .comment-list {
@@ -1765,7 +1873,7 @@ watch(
   align-items: start;
   padding: 0.55rem 0.5rem;
   border-radius: 12px;
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .comment-body {
@@ -1810,7 +1918,7 @@ watch(
   grid-template-columns: auto 1fr;
   gap: 0.55rem;
   align-items: start;
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .person-avatar.xs {
@@ -1880,7 +1988,7 @@ watch(
 
 .article-toc-rail {
   position: sticky;
-  top: 1.1rem;
+  top: 5.5rem;
   align-self: start;
   z-index: 20;
   max-height: calc(100vh - 2rem);

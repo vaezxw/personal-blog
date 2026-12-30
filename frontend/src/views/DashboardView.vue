@@ -355,7 +355,7 @@ function heatTip(cell) {
 const kpis = computed(() => {
   const s = data.value?.summary || {}
   return [
-    { key: 'heat', label: t('admin.statsHeat'), value: s.heat || 0, color: '#2dd4bf' },
+    { key: 'heat', label: t('admin.statsHeat'), value: s.heat || 0, color: 'var(--accent)' },
     { key: 'views', label: t('admin.statsViews'), value: s.viewCount || 0, color: '#38bdf8' },
     { key: 'likes', label: t('admin.statsLikes'), value: s.likeCount || 0, color: '#fb7185' },
     { key: 'dislikes', label: t('admin.statsDislikes'), value: s.dislikeCount || 0, color: '#94a3b8' },

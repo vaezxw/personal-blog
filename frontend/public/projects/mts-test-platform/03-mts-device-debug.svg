@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="dBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f5fb"/>
+      <stop offset="100%" stop-color="#e9eff9"/>
+    </linearGradient>
+    <filter id="dSh" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1e3a8a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .t { font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif; }
+      .m { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#dBg)"/>
+
+  <!-- 顶栏 -->
+  <rect x="36" y="26" width="1128" height="62" rx="14" fill="#ffffff" stroke="#dbeafe" stroke-width="1.3"/>
+  <rect x="36" y="26" width="7" height="62" rx="3" fill="#0ea5e9"/>
+  <text x="62" y="53" class="t" font-size="21" font-weight="700" fill="#0f172a">2×2 独立设备详情工作台 &amp; 差分升级 (OTA) 闭环</text>
+  <text x="62" y="75" class="t" font-size="12" fill="#64748b">点击台账表号直入单表联调舱：动态指令表单组装下行 · 实时 HEX 报文回溯 · 分层通信密钥托管 · MCU 差分包升级验证</text>
+
+  <!-- 2x2 面板 -->
+  <!-- 左上：设备与通讯接入配置 -->
+  <rect x="36" y="106" width="554" height="236" rx="14" fill="#ffffff" stroke="#e2e8f0" filter="url(#dSh)"/>
+  <rect x="36" y="106" width="554" height="40" rx="14" fill="#f8fafc"/>
+  <text x="58" y="131" class="t" font-size="13.5" font-weight="700" fill="#0f172a">① 设备档案与多通道接入配置</text>
+  <rect x="466" y="116" width="106" height="22" rx="11" fill="#dcfce7"/>
+  <text x="519" y="131" class="t" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle">动态校验已启用</text>
+
+  <g transform="translate(58,162)">
+    <text x="0" y="16" class="t" font-size="11.5" fill="#64748b">表号 (ADDR)</text>
+    <text x="112" y="16" class="m" font-size="12" font-weight="700" fill="#0f172a">202600010824</text>
+    <text x="272" y="16" class="t" font-size="11.5" fill="#64748b">通讯方式</text>
+    <text x="342" y="16" class="t" font-size="12" font-weight="600" fill="#246bff">中国电信 AEP (NB-IoT)</text>
+
+    <text x="0" y="46" class="t" font-size="11.5" fill="#64748b">IMEI / 地址</text>
+    <text x="112" y="46" class="m" font-size="12" fill="#334155">8672910456***** (必填)</text>
+    <text x="272" y="46" class="t" font-size="11.5" fill="#64748b">绑定协议</text>
+    <text x="342" y="46" class="t" font-size="12" fill="#334155">标准水表协议 V2.1</text>
+
+    <text x="0" y="76" class="t" font-size="11.5" fill="#64748b">AppKey/Secret</text>
+    <text x="112" y="76" class="m" font-size="11.5" fill="#334155">拆分独立托管 (脱敏)</text>
+    <text x="272" y="76" class="t" font-size="11.5" fill="#64748b">MasterKey</text>
+    <text x="342" y="76" class="m" font-size="11.5" fill="#334155">已配置 · 独立字段</text>
+
+    <rect x="0" y="96" width="510" height="62" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="16" y="120" class="t" font-size="12" font-weight="700" fill="#1e40af">分层通信密钥机制 (Web Crypto PBKDF2 + AES-GCM 托管)</text>
+    <text x="16" y="142" class="m" font-size="11" fill="#334155">生效优先级：单设备独立密钥 (一表一密)  &gt;  协议级默认通信密钥 (3031····4546)</text>
+  </g>
+
+  <!-- 右上：实时报文流水 -->
+  <rect x="610" y="106" width="554" height="236" rx="14" fill="#0f172a" stroke="#1e293b" filter="url(#dSh)"/>
+  <text x="634" y="136" class="t" font-size="13.5" font-weight="700" fill="#e2e8f0">② 实时收发 HEX 报文流水 (一键跳转三层解析)</text>
+  <g transform="translate(634,154)">
+    <rect x="0" y="0" width="506" height="48" rx="8" fill="#1e293b"/>
+    <text x="14" y="19" class="m" font-size="10.5" font-weight="700" fill="#38bdf8">TX · 11:24:08 · 下发远程抄表指令 [已加密 AES-128]</text>
+    <text x="14" y="38" class="m" font-size="10.8" fill="#cbd5e1">68 20 24 08 01 00 26 20 00 04 10 A3 7C 90 4F ... E1 16</text>
+
+    <rect x="0" y="58" width="506" height="48" rx="8" fill="#162928" stroke="rgba(45,212,191,0.35)"/>
+    <text x="14" y="77" class="m" font-size="10.5" font-weight="700" fill="#5eead4">RX · 11:24:11 · 设备应答回执 [CRC16 ✓ · 解密成功]</text>
+    <text x="14" y="96" class="m" font-size="10.8" fill="#ccfbf1">68 20 24 08 01 00 26 20 00 84 1A 01 04 00 00 ... 9B 16</text>
+
+    <rect x="0" y="116" width="506" height="48" rx="8" fill="#1e293b"/>
+    <text x="14" y="135" class="m" font-size="10.5" font-weight="700" fill="#fbbf24">RX · 11:25:00 · 主动定时上报 (Tag: 累计流量/阀门/电池)</text>
+    <text x="14" y="154" class="m" font-size="10.8" fill="#fde68a">68 20 24 08 01 00 26 20 00 81 26 0A 01 00 01 ... 4D 16</text>
+  </g>
+
+  <!-- 左下：ProtocolDynamicForm 动态组装下行 -->
+  <rect x="36" y="362" width="554" height="236" rx="14" fill="#ffffff" stroke="#e2e8f0" filter="url(#dSh)"/>
+  <rect x="36" y="362" width="554" height="40" rx="14" fill="#f8fafc"/>
+  <text x="58" y="387" class="t" font-size="13.5" font-weight="700" fill="#0f172a">③ 动态表单组装下行 (ProtocolDynamicForm)</text>
+  <g transform="translate(58,418)">
+    <text x="0" y="18" class="t" font-size="11.5" fill="#475569">选择协议命令：</text>
+    <rect x="108" y="0" width="236" height="28" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="120" y="19" class="t" font-size="11.5" font-weight="600" fill="#1d4ed8">0x0403 · 设置阀控与结算参数 ▾</text>
+
+    <rect x="0" y="42" width="510" height="84" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="16" y="68" class="t" font-size="11.5" fill="#334155">目标阀门动作：</text>
+    <rect x="116" y="51" width="120" height="26" rx="5" fill="#fff" stroke="#cbd5e1"/>
+    <text x="176" y="68" class="t" font-size="11" fill="#0f172a" text-anchor="middle">开阀 (0x01)</text>
+    <text x="266" y="68" class="t" font-size="11.5" fill="#334155">上报周期：</text>
+    <rect x="346" y="51" width="144" height="26" rx="5" fill="#fff" stroke="#cbd5e1"/>
+    <text x="418" y="68" class="m" font-size="11" fill="#0f172a" text-anchor="middle">24 小时 (86400s)</text>
+
+    <text x="16" y="106" class="t" font-size="11.5" fill="#334155">结算日 / 字段名：</text>
+    <text x="122" y="106" class="m" font-size="11" fill="#2563eb">按协议字典实时生成输入校验 &amp; 支持参数区滚动</text>
+
+    <rect x="0" y="136" width="150" height="32" rx="8" fill="#246bff"/>
+    <text x="75" y="156" class="t" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">组装并生成 HEX</text>
+    <rect x="162" y="136" width="150" height="32" rx="8" fill="#0d9488"/>
+    <text x="237" y="156" class="t" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">立即下发无线任务</text>
+    <rect x="324" y="136" width="186" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="417" y="156" class="t" font-size="11.5" fill="#475569" text-anchor="middle">同步前置校验 / 密钥检测</text>
+  </g>
+
+  <!-- 右下：差分升级 OTA Hub -->
+  <rect x="610" y="362" width="554" height="236" rx="14" fill="#ffffff" stroke="#e2e8f0" filter="url(#dSh)"/>
+  <rect x="610" y="362" width="554" height="40" rx="14" fill="#f8fafc"/>
+  <text x="634" y="387" class="t" font-size="13.5" font-weight="700" fill="#0f172a">④ MCU 差分固件升级验证 (OTA Hub)</text>
+  <g transform="translate(634,420)">
+    <rect x="0" y="0" width="506" height="48" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="16" y="21" class="t" font-size="12" font-weight="700" fill="#6d28d9">升级包管理 (.zip / .bin / .mcu)</text>
+    <text x="16" y="39" class="t" font-size="10.8" fill="#5b21b6">自动计算 SHA-256 摘要校验 · 目标硬件/版本匹配校验</text>
+
+    <rect x="0" y="60" width="160" height="62" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="80" y="84" class="t" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="middle">1. 兼容设备筛选</text>
+    <text x="80" y="104" class="t" font-size="10.2" fill="#475569" text-anchor="middle">NB/4G 与无 IMEI 设备</text>
+
+    <rect x="173" y="60" width="160" height="62" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="253" y="84" class="t" font-size="11.5" font-weight="600" fill="#0f766e" text-anchor="middle">2. 差分/整包推送</text>
+    <text x="253" y="104" class="t" font-size="10.2" fill="#475569" text-anchor="middle">分片进度与重试策略</text>
+
+    <rect x="346" y="60" width="160" height="62" rx="9" fill="#dcfce7" stroke="#86efac"/>
+    <text x="426" y="84" class="t" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">3. 固件版本回读</text>
+    <text x="426" y="104" class="t" font-size="10.2" fill="#475569" text-anchor="middle">核验升级前/后一致性</text>
+
+    <text x="0" y="152" class="t" font-size="11.5" fill="#64748b">完整升级过程与状态变更同步写入 6 维操作审计日志，可随时回查溯源。</text>
+  </g>
+
+  <!-- 底部栏：闭环价值 -->
+  <rect x="36" y="618" width="1128" height="104" rx="14" fill="#ffffff" stroke="#dbeafe" filter="url(#dSh)"/>
+  <text x="62" y="650" class="t" font-size="14" font-weight="700" fill="#1e40af">工程落地价值：将客户定制协议联调重心前移至公司内部闭环</text>
+  <g transform="translate(62,668)">
+    <rect x="0" y="0" width="256" height="36" rx="8" fill="#eff6ff"/>
+    <text x="128" y="23" class="t" font-size="12" font-weight="600" fill="#1d4ed8" text-anchor="middle">协议资产化 · 告别文档分散改错</text>
+    <rect x="272" y="0" width="256" height="36" rx="8" fill="#f0fdfa"/>
+    <text x="400" y="23" class="t" font-size="12" font-weight="600" fill="#0f766e" text-anchor="middle">动态组装 · 告别人工手拼 HEX</text>
+    <rect x="544" y="0" width="256" height="36" rx="8" fill="#f5f3ff"/>
+    <text x="672" y="23" class="t" font-size="12" font-weight="600" fill="#6d28d9" text-anchor="middle">三层解析 · 毫秒定位帧校验与业务错</text>
+    <rect x="816" y="0" width="256" height="36" rx="8" fill="#fef3c7"/>
+    <text x="944" y="23" class="t" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle">客户侧联调由反复试错降为 1 次确证</text>
+  </g>
+</svg>

@@ -125,6 +125,58 @@
           <section class="showcase-info">
             <p v-if="showcase.intro" class="showcase-intro">{{ showcase.intro }}</p>
 
+            <div v-if="showcase.metrics?.length" class="showcase-metrics-wrap">
+              <h3 class="showcase-subhead mono">
+                <span class="prompt">#</span> {{ t('about.showcaseMetricsTitle') }}
+              </h3>
+              <div class="showcase-metrics">
+                <div
+                  v-for="(m, idx) in showcase.metrics"
+                  :key="idx"
+                  class="metric-card"
+                >
+                  <span class="metric-value mono">{{ m.value }}</span>
+                  <span class="metric-label">{{ m.label }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div v-if="showcase.architecture" class="showcase-arch-wrap">
+              <h3 class="showcase-subhead mono">
+                <span class="prompt">#</span> {{ showcase.architecture.title || t('about.showcaseArchTitle') }}
+              </h3>
+              <div v-if="showcase.architecture.diagram?.src" class="arch-diagram-box">
+                <img
+                  :src="showcase.architecture.diagram.src"
+                  :alt="showcase.architecture.diagram.alt || project.name"
+                  class="arch-diagram-img"
+                  loading="lazy"
+                />
+                <div class="arch-diagram-bar">
+                  <span class="arch-diagram-caption">{{ showcase.architecture.diagram.caption }}</span>
+                  <a
+                    :href="showcase.architecture.diagram.src"
+                    target="_blank"
+                    rel="noopener"
+                    class="arch-raw-link"
+                  >{{ t('about.showcaseArchZoom') }} ↗</a>
+                </div>
+              </div>
+              <div v-if="showcase.architecture.layers?.length" class="arch-layers">
+                <article
+                  v-for="(layer, idx) in showcase.architecture.layers"
+                  :key="idx"
+                  class="arch-layer-card"
+                >
+                  <div class="arch-layer-head">
+                    <strong>{{ layer.name }}</strong>
+                    <span v-if="layer.tech" class="arch-layer-tech mono">{{ layer.tech }}</span>
+                  </div>
+                  <p>{{ layer.desc }}</p>
+                </article>
+              </div>
+            </div>
+
             <div v-if="showcase.highlights?.length" class="showcase-highlights-wrap">
               <h3 class="showcase-subhead mono">
                 <span class="prompt">#</span> {{ t('about.showcaseHighlightsTitle') }}
@@ -227,23 +279,23 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(9, 14, 26, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(9, 13, 22, 0.72);
+  backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
   padding: 1.25rem;
 }
 
 .showcase-panel {
-  width: min(62rem, 100%);
+  width: min(64rem, 100%);
   max-height: min(92vh, 58rem);
   display: flex;
   flex-direction: column;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border-radius: 22px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-solid);
   color: var(--ink);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
 
@@ -525,6 +577,118 @@ onUnmounted(() => {
   font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
 }
 
+.showcase-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.65rem;
+}
+
+.metric-card {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: var(--stat-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.metric-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.arch-diagram-box {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.arch-diagram-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arch-diagram-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--stat-bg);
+  border-top: 1px solid var(--line);
+}
+
+.arch-diagram-caption {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.arch-raw-link {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.arch-raw-link:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.arch-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.arch-layer-card {
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--node-bg);
+}
+
+.arch-layer-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.22rem;
+}
+
+.arch-layer-head strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.arch-layer-tech {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.arch-layer-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 .showcase-highlights {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -576,6 +740,10 @@ onUnmounted(() => {
   }
   .showcase-highlights {
     grid-template-columns: 1fr;
+  }
+  .arch-diagram-bar {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .thumb-item {
     flex: 0 0 108px;

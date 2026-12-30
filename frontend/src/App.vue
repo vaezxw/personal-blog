@@ -1,6 +1,13 @@
 <template>
-  <div class="shell">
-    <header class="site-header">
+  <div class="shell" :class="{ 'is-home': hasDarkHero }">
+    <header
+      class="site-header"
+      :class="{
+        scrolled: isScrolled,
+        'over-hero': hasDarkHero && !isScrolled,
+        'over-hero-light': hasLightHero && !isScrolled,
+      }"
+    >
       <RouterLink class="brand" to="/">
         <img class="brand-mark" src="/logo-mark.svg" width="32" height="32" alt="" />
         <span>{{ t('home.title') }}</span>
@@ -120,6 +127,22 @@
               <RouterLink v-if="canStudio" class="me-item" to="/admin" @click="meOpen = false">
                 {{ t('nav.admin') }}
               </RouterLink>
+              <div class="me-accent-row">
+                <span>{{ t('theme.accentLabel') }}</span>
+                <span class="me-accent-dots">
+                  <button
+                    v-for="item in accents"
+                    :key="item.id"
+                    type="button"
+                    class="accent-dot"
+                    :class="{ active: accent === item.id }"
+                    :style="{ '--swatch': isDark ? item.swatchDark : item.swatch }"
+                    :title="t(`theme.${item.id}`)"
+                    :aria-label="t(`theme.${item.id}`)"
+                    @click="setAccent(item.id)"
+                  ></button>
+                </span>
+              </div>
               <div class="me-item-row">
                 <button type="button" class="me-item me-item-inline" @click="toggleLocale">
                   {{ t('lang.label') }} · {{ isEn ? 'EN' : '中' }}
@@ -152,6 +175,19 @@
             {{ t('pwa.install') }}
           </button>
 
+          <div class="accent-picker desktop-only-tool" :aria-label="t('theme.accentLabel')">
+            <button
+              v-for="item in accents"
+              :key="item.id"
+              type="button"
+              class="accent-dot"
+              :class="{ active: accent === item.id }"
+              :style="{ '--swatch': isDark ? item.swatchDark : item.swatch }"
+              :title="t(`theme.${item.id}`)"
+              :aria-label="t(`theme.${item.id}`)"
+              @click="setAccent(item.id)"
+            ></button>
+          </div>
           <button
             type="button"
             class="lang-toggle desktop-only-tool"
@@ -198,7 +234,20 @@
             <span class="theme-text mono">{{ isDark ? t('theme.night') : t('theme.day') }}</span>
           </button>
 
-          <!-- Guest mobile: compact lang/theme -->
+          <!-- Guest mobile: compact accent/lang/theme -->
+          <button
+            v-if="!currentUser"
+            type="button"
+            class="mobile-icon-btn mobile-only-tool"
+            :aria-label="t('theme.accentLabel')"
+            :title="t('theme.accentLabel')"
+            @click="cycleAccent"
+          >
+            <span
+              class="accent-dot active"
+              :style="{ '--swatch': isDark ? currentAccentSwatch.swatchDark : currentAccentSwatch.swatch }"
+            ></span>
+          </button>
           <button
             v-if="!currentUser"
             type="button"
@@ -283,6 +332,7 @@
         <span class="mobile-tab-label">{{ t('nav.me') }}</span>
       </RouterLink>
     </nav>
+    <FooterPets />
     <footer class="site-footer">
       <div class="footer-inner">
         <p class="footer-brand">{{ t('footer.brand') }}</p>
@@ -291,7 +341,7 @@
         <p class="footer-meta">{{ t('footer.contact') }}</p>
       </div>
     </footer>
-    <BackToTop />
+    <FloatingSettings />
     <MuteNoticeModal />
     <Teleport to="body">
       <div
@@ -321,7 +371,8 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import BackToTop from './components/BackToTop.vue'
+import FloatingSettings from './components/FloatingSettings.vue'
+import FooterPets from './components/FooterPets.vue'
 import MuteNoticeModal from './components/MuteNoticeModal.vue'
 import SiteSearch from './components/SiteSearch.vue'
 import {
@@ -336,14 +387,31 @@ import {
 } from './api'
 import { useLocale } from './composables/useLocale.js'
 import { usePwaInstall } from './composables/usePwaInstall.js'
+import { useSitePrefs } from './composables/useSitePrefs.js'
 import { useTheme } from './composables/useTheme.js'
 import { hasPermission } from './utils/permissions.js'
 
 const { t, isEn, toggleLocale, formatDate } = useLocale()
-const { isDark, toggleTheme } = useTheme()
+const { isDark, accent, accents, toggleTheme, setAccent, cycleAccent } = useTheme()
+const { wallpaperMode, customWallpaperUrl } = useSitePrefs()
 const { canInstall, showIosInstall, iosHintOpen, promptInstall, closeIosHint } = usePwaInstall()
 const route = useRoute()
+const hasDarkHero = computed(() => route.name === 'home' || route.name === 'about')
+const hasLightHero = computed(
+  () =>
+    hasDarkHero.value &&
+    !isDark.value &&
+    wallpaperMode.value === 'photo' &&
+    !customWallpaperUrl.value,
+)
 const themeLabel = computed(() => (isDark.value ? t('theme.toDay') : t('theme.toNight')))
+const currentAccentSwatch = computed(
+  () => accents.find((a) => a.id === accent.value) || accents[0],
+)
+const isScrolled = ref(false)
+function onScrollHeader() {
+  isScrolled.value = window.scrollY > 40
+}
 
 const currentUser = ref(getStoredUser())
 const canTools = computed(
@@ -516,6 +584,8 @@ function onDocPointerDown(event) {
 onMounted(async () => {
   await refreshUser()
   await refreshUnread()
+  onScrollHeader()
+  window.addEventListener('scroll', onScrollHeader, { passive: true })
   document.addEventListener('pointerdown', onDocPointerDown)
   window.addEventListener('mohhen-auth-change', onAuthChange)
   window.addEventListener('mohhen-dm-change', refreshUnread)
@@ -523,6 +593,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  window.removeEventListener('scroll', onScrollHeader)
   document.removeEventListener('pointerdown', onDocPointerDown)
   window.removeEventListener('mohhen-auth-change', onAuthChange)
   window.removeEventListener('mohhen-dm-change', refreshUnread)

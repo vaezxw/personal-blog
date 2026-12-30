@@ -15,7 +15,7 @@ const profileZh = {
     '参与设备生命周期、营收系统、智慧工单 App、三端合同签署等多线并行开发。',
     '擅长表单-heavy 业务、报表导出、PDF 预览签署、uni-app 跨端、浏览器兼容与 Jenkins 工程化落地。',
     '开源维护 uni-app 合同签署组件库，已发布 DCloud 插件市场（MIT 免费）。',
-    '自研项目：工业 3D 数字孪生平台「Plant Station 3D Studio」、多仓 Git 分支治理桌面端「Git Branch Studio」、本博客「墨痕」、Cloudflare 网盘「Davflare」、A 股延迟盯盘台「天才交易台」、Flutter 跨端「墨架」与原生 SwiftUI「墨架 iOS」。',
+    '自研与主导项目：工业 3D 数字孪生全栈平台「Plant Station 3D Studio」、多仓 Git 分支治理与发布管控工作台「Git Branch Studio v1.0.0」、远传通讯测试平台「MTS」、本博客「墨痕」、Cloudflare 网盘「Davflare」、A 股延迟盯盘台「天才交易台」、Flutter 跨端「墨架」与原生 SwiftUI「墨架 iOS」。',
   ],
   highlights: [
     { label: '多项目并行', value: '6+ 产品线' },
@@ -41,7 +41,7 @@ const profileEn = {
     'Shipped in parallel across device lifecycle, revenue systems, field-work apps, and multi-end contract signing.',
     'Comfortable with form-heavy flows, report exports, PDF preview & signing, uni-app, browser quirks, and Jenkins-based delivery.',
     'Maintains an open-source uni-app contract-signing UI kit on the DCloud plugin market (MIT, free).',
-    'Side projects: 3D digital twin platform “Plant Station 3D Studio”, desktop multi-repo tool “Git Branch Studio”, this blog “Mohhen”, Cloudflare drive “Davflare”, delayed A-share desk “Genius Trading Desk”, Flutter “InkShelf”, and native SwiftUI “InkShelf iOS”.',
+    'Recent & side projects: full-stack 3D digital twin platform “Plant Station 3D Studio”, multi-repo Git governance workbench “Git Branch Studio v1.0.0”, remote-metering test platform “MTS”, this blog “Mohhen”, Cloudflare drive “Davflare”, delayed A-share desk “Genius Trading Desk”, Flutter “InkShelf”, and native SwiftUI “InkShelf iOS”.',
   ],
   highlights: [
     { label: 'Parallel delivery', value: '6+ product lines' },
@@ -62,6 +62,9 @@ const techStackBase = [
   { id: 'swift', name: 'Swift', category: 'core', url: 'https://www.swift.org/', color: '#f05138' },
   { id: 'riverpod', name: 'Riverpod', category: 'core', url: 'https://riverpod.dev/', color: '#88a0ac' },
   { id: 'zustand', name: 'Zustand', category: 'core', url: 'https://zustand-demo.pmnd.rs/', color: '#d97706' },
+  { id: 'pinia', name: 'Pinia', category: 'core', url: 'https://pinia.vuejs.org/', color: '#ffd859' },
+  { id: 'mcp', name: 'MCP / Apps', category: 'iot', url: 'https://modelcontextprotocol.io/', color: '#10b981' },
+  { id: 'oss', name: 'Aliyun OSS', category: 'infra', url: 'https://www.alibabacloud.com/product/object-storage-service', color: '#ff6a00' },
   { id: 'hono', name: 'Hono', category: 'core', url: 'https://hono.dev/', color: '#e36002' },
   { id: 'nestjs', name: 'NestJS', category: 'core', url: 'https://nestjs.com/', color: '#e0234e' },
   { id: 'fastify', name: 'Fastify', category: 'core', url: 'https://fastify.dev/', color: '#0ea5e9' },
@@ -106,6 +109,7 @@ const techStackBase = [
   { id: 'git', name: 'Git / GitLab', category: 'ops', url: 'https://about.gitlab.com/', color: '#fc6d26' },
   { id: 'scss', name: 'SCSS', category: 'style', url: 'https://sass-lang.com/', color: '#cc6699' },
   { id: 'tailwindcss', name: 'Tailwind CSS', category: 'style', url: 'https://tailwindcss.com/', color: '#38bdf8' },
+  { id: 'unocss', name: 'UnoCSS', category: 'style', url: 'https://unocss.dev/', color: '#6b7280' },
   { id: 'nginx', name: 'Nginx', category: 'ops', url: 'https://nginx.org/', color: '#009639' },
   { id: 'python', name: 'Python', category: 'core', url: 'https://www.python.org/', color: '#3776ab' },
   { id: 'playwright', name: 'Playwright', category: 'ops', url: 'https://playwright.dev/python/', color: '#2ead33' },
@@ -132,37 +136,81 @@ const projectsBase = [
       'postgresql',
       'mqtt',
       'websocket',
+      'oss',
+      'nginx',
+      'jenkins',
     ],
     zh: {
-      name: 'Plant Station 3D Studio · 工业数字孪生平台',
+      name: 'Plant Station 3D Studio · 工业数字孪生全栈平台',
       summary:
-        '面向燃气智能制造、输配调压、报警监控、水务换热与综合能源站的 3D 工艺低代码搭建与大屏监视全栈平台（Studio 前端 + NestJS 后端）。',
+        '面向燃气智能制造、输配调压、报警监控、水务换热与综合能源站的 3D 工艺低代码搭建与大屏监视全栈平台（Studio 前端 + NestJS 后端 + 离线写实资产与 OSS 管线）。',
       bullets: [
-        '3D 渲染内核：React 18 + TypeScript + Three.js 命令式引擎与 React 状态解耦（60fps 主循环、射线地面直拖与轴向磁吸、TransformControls、正交倒角布管、3 种管道流动与测点联动、整站 .glb 导出）',
-        '资产与 PBR 材质：内置 58 项工业与 Zenner 燃气表模型资产（Blender / GLB，Git LFS 管理）及自定义 .glb 导入；程序化 CanvasTexture PBR 材质与离屏缩略图渲染',
-        '低代码大屏与控制台：24 列自由栅格（react-grid-layout）+ @dnd-kit + ECharts 6 与 9 类大屏原子控件、4 套主题（含液态玻璃）及 11 模块 / 23 项 RBAC 权限；支持 remote-api / local-mock 双模式与 SCADA iframe 桥接',
-        '配套后端（plant-station-3d-server）：NestJS 10 + Fastify 4 + Drizzle ORM + PostgreSQL + JWT 鉴权；通过 MQTT 订阅与 WebSocket 网关实时推送遥测，定时批量落库历史测点',
+        '3D 渲染与性能优化：React 18 + Three.js 命令式内核（AgX 色调、PCFShadowMap、StaticBatchManager 自动 InstancedMesh 合批、2 级 LOD、零遍历标牌投影、单链防重入 rAF），孝感实测 Draw Call 819 → 342（-58.2%）',
+        '写实资产与 OSS 管线：58 项资产（Blender 4.5 建模 35 工业设备 + 21 真兰燃气表，Cycles 离线烘焙 UVMap_AO），KTX2 (ETC1S/UASTC) + Meshopt 压缩（严禁 Draco），57 张透明 WebP 缩略图（manifest v8）与阿里云 OSS 增量直链托管（含自动回退）',
+        '低代码大屏与控制台：24 列自由栅格（react-grid-layout）+ @dnd-kit + ECharts 6 与 9 类原子控件、4 套主题（含液态玻璃）、11 模块 / 23 项 RBAC 权限、三栏图文操作手册及 SCADA iframe postMessage 双向桥接',
+        '后端服务（plant-station-3d-server）：NestJS 10 + Fastify 4 + Drizzle ORM + PostgreSQL 16 / Local-JSON 双模存储；Brotli/Gzip（-74.9%）+ 弱 ETag/304 + 乐观锁 409、OpenAPI 3.1 / Scalar 文档、PG16 date_bin 时序降采样（88 万行 24h 40ms）、自定义 GLB 自动 Meshopt 优化与阿里云 OSS 上传降级',
       ],
       showcase: {
-        tagline: '无需专业三维建模软件，浏览器内完成工业 3D 工艺搭建、正交布管与 24 列数字孪生大屏发布',
+        tagline: '浏览器内完成工业 3D 工艺搭建、写实 PBR 资产托管、24 列大屏编排与高频 MQTT 实时遥测闭环',
         intro:
-          'Plant Station 3D Studio 是一套面向燃气表智能制造、燃气输配调压、报警监控、水务换热与综合能源站的企业级三维数字孪生低代码平台。前端以命令式 Three.js 引擎与 React 18 状态层解耦，后端由 plant-station-3d-server（NestJS + Fastify + Drizzle + PostgreSQL + MQTT/WS）提供工程持久化、RBAC 鉴权与实时遥测流，同时也支持无后端的 local-mock 离线独立演示，并可通过 SCADA iframe postMessage 契约无缝嵌入现有监控宿主。',
+          'Plant Station 3D Studio 是一套面向燃气表智能制造、输配调压、报警监控、水务换热与综合能源站的企业级全栈 3D 数字孪生低代码平台。前端以命令式 Three.js 引擎与 React 18 状态层彻底解耦，配合 Blender 4.5 + Cycles AO + KTX2/Meshopt 离线资产管线与阿里云 OSS 增量直链分发；后端由 plant-station-3d-server（NestJS 10 + Fastify 4 + Drizzle ORM + PostgreSQL 16 + MQTT/WS）提供统一鉴权、站区数据域隔离、乐观锁工程持久化、时序降采样与自定义 GLB 自动优化压缩，并支持无后端 local-mock 离线模式与 SCADA iframe 双向桥接。',
+        metrics: [
+          { value: '-58.2%', label: 'Draw Call (819 → 342)' },
+          { value: '-74.9%', label: '目录接口 Gzip 压缩' },
+          { value: '40 ms', label: '88 万行 24h 时序查询' },
+          { value: '58 项', label: '写实 3D 资产 (manifest v8)' },
+        ],
+        architecture: {
+          title: '全栈技术框架与分层架构',
+          diagram: {
+            src: '/projects/plant-station-3d/arch-fullstack.svg',
+            alt: 'Plant Station 3D Studio 全栈系统分层架构图',
+            caption: '前后端分层：React 18 + Three.js 命令式内核 · NestJS + Fastify + PG16 · 离线 Blender/KTX2/OSS 资产管线与关键实测指标',
+          },
+          layers: [
+            {
+              name: '前端视图与状态层',
+              tech: 'React 18 · TypeScript · Vite 5 · Zustand 5 · Tailwind · ECharts 6',
+              desc: '11 个控制台模块与 23 项 RBAC 权限码；4 态一体化工作台（模板/3D 搭建/24 列大屏/全屏演示）；7 个独立 Zustand Store + IndexedDB 本地草稿与 GLB 版本缓存；支持 remote-api / local-mock 双模与 SCADA iframe 嵌入。',
+            },
+            {
+              name: '命令式 3D 渲染与协议内核',
+              tech: 'Three.js 0.170 · AgX · KTX2Loader · MeshoptDecoder · GLSL',
+              desc: '与 React 解耦的 60fps 渲染引擎：射线地面直拖、轴向磁吸、正交倒角布管与纯 GLSL 流向带、StaticBatchManager 自动合批、Copy-on-Write 材质共享、重型设备 2 级 LOD、零遍历 labelsHost 标牌投影与 ScadaBridge v1.0。',
+            },
+            {
+              name: '后端服务与安全性能层',
+              tech: 'NestJS 10 · Fastify 4 · Zod · OpenAPI 3.1 / Scalar · JWT',
+              desc: '7 大业务模块覆盖 Auth/SSO、RBAC、Project 乐观锁（409）、Scene 发布快照、CardTemplate、Asset 与 Telemetry；集成 Brotli/Gzip、弱 ETag/304、限流保护、异步 bcrypt、Guard 缓存与 /health/ready 探针。',
+            },
+            {
+              name: '时序遥测与双模存储层',
+              tech: 'PostgreSQL 16 · Drizzle ORM · MQTT 5 · WebSocket',
+              desc: '同一 StorageService 兼容 PostgreSQL（11 张表）与 Local-JSON 原子快照；MQTT 动态 Broker 接入与多设备拆解，WS 支持 30s 心跳、背压、?pointIds= 按需订阅与 COV 死区，库内使用 date_bin 降采样与 30 天滚动清理。',
+            },
+            {
+              name: '离线资产与云端分发管线',
+              tech: 'Blender 4.5 · Cycles AO · KTX2/Meshopt · Aliyun OSS · Nginx',
+              desc: '35 类工业设备 + 21 款真兰燃气表完成 Cycles UVMap_AO 烘焙与零穿模校验；ETC1S/UASTC + Meshopt 压缩使显存直降 75%-85%；服务端上传自定义 GLB 自动执行 Meshopt 优化，静态资源通过阿里云 OSS 不可变直链托管并自动回退。',
+            },
+          ],
+        },
         highlights: [
           {
-            title: '3D 工艺搭建工作台',
-            desc: '左侧 58 类工业/燃气表资产拖拽入场，支持地面射线直拖、轴向磁吸对齐、Q/W/E/R/P 变换、正交倒角自动布管、可配置做旧混凝土地坪与整站 .glb 导出。',
+            title: '3D 工艺搭建与写实 PBR 工作台',
+            desc: '58 类资产拖拽入场，支持地面射线直拖、轴向磁吸、Q/W/E/R/P 变换、正交倒角布管（3 种流向 + 测点联动）、6 种可换肤厂房地坪与整站 .glb 导出。',
           },
           {
-            title: '24 列低代码大屏编排',
-            desc: '基于 react-grid-layout 与 @dnd-kit 实现悬浮卡片自由编排，内置 9 类原子控件与 ECharts 实时曲线，支持空白区鼠标穿透操控底层 3D 场景及设备双向联动。',
+            title: '24 列低代码大屏与 SCADA 联动',
+            desc: '基于 react-grid-layout 与 @dnd-kit 自由编排悬浮卡片与 9 类原子控件，空白区鼠标穿透直达底层 3D；支持免登录令牌预览、默认直连 MQTT 与 iframe 双向聚焦。',
           },
           {
-            title: '高精度 PBR 资产与双模式',
-            desc: '程序化生成拉丝不锈钢、冲孔护网与灯带反射贴图；内置 21 款 Zenner 燃气表与 35 款重工业模型，支持自定义 .glb 上传及 remote-api / local-mock 一键切换。',
+            title: '全链路渲染与窄带加载优化',
+            desc: '通过按材质合并散件、InstancedMesh 合批与单链防重入 rAF 大幅降低 Draw Call；结合 OSS 直链增量同步、Nginx 预压缩与登录页微缩工厂懒加载提升公网首屏速度。',
           },
           {
-            title: '企业级控制台与全栈遥测',
-            desc: '覆盖 11 个控制台模块与 23 项 RBAC 权限码；NestJS 后端通过 MQTT 订阅与 WebSocket 网关实时推流并按 3 秒批量写入 PostgreSQL 历史表。',
+            title: '企业级后端与时序数据治理',
+            desc: '覆盖 23 项权限码与站区数据域隔离、发布版本历史追溯、自定义 GLB 自动 Meshopt 压缩、PG16 date_bin 降采样查询、COV 心跳去重与 sys_media_files 缩略图自愈。',
           },
         ],
         gallery: [
@@ -183,52 +231,98 @@ const projectsBase = [
           },
           {
             src: '/projects/plant-station-3d/04-assets-3d.webp',
-            title: '58 类 3D 模型资产库（离屏 WebGL 缩略图）',
-            caption: '涵盖调压计量撬、旋风分离器、安全切断阀、超声波/膜式/罗茨燃气表与装配产线，支持悬停自转与本地 .glb 导入预览。',
+            title: '58 类 3D 模型资产库（透明 WebP + 悬停自转）',
+            caption: '涵盖调压计量撬、旋风分离器、安全切断阀、超声波/膜式/罗茨燃气表与装配产线，支持悬停 3D 自转与本地 .glb 导入预览。',
           },
           {
             src: '/projects/plant-station-3d/05-console-home.webp',
             title: '企业级控制台与 RBAC 工作空间',
-            caption: '集厂站项目管理、已发布大屏中心、行业样板间、数据源与 SCADA 联调中心、用户角色权限于一体的后台入口。',
+            caption: '集厂站项目管理、已发布大屏中心、行业样板间、MQTT 订阅与 SCADA 联调中心、三栏图文手册及权限矩阵于一体。',
           },
           {
             src: '/projects/plant-station-3d/06-zenner-meters.webp',
             title: 'Blender 精细建模燃气表资产矩阵',
-            caption: '仓库内置 21 款 Zenner 物联网燃气表、超声波表、工商业表与波纹管配件 .glb 资产（Git LFS 管理），贴合工业现场还原。',
+            caption: '内置 21 款真兰物联网燃气表、超声波表、工商业表与波纹管配件 .glb 资产（波纹管已归类管件与基建），贴合工业现场还原。',
+          },
+          {
+            src: '/projects/plant-station-3d/arch-fullstack.svg',
+            title: '全栈系统分层架构图',
+            caption: '完整呈现前端 Studio、命令式 Three.js 内核、NestJS + Fastify 后端、PostgreSQL 16、MQTT/WS 遥测及离线资产/OSS 分发管线。',
           },
         ],
       },
     },
     en: {
-      name: 'Plant Station 3D Studio · Industrial Digital Twin',
+      name: 'Plant Station 3D Studio · Full-Stack Industrial Digital Twin',
       summary:
-        'Full-stack 3D industrial process low-code builder and dashboard platform for gas metering, regulation, safety, water & energy stations (Studio + NestJS server).',
+        'Full-stack 3D industrial process low-code builder and dashboard platform (Studio frontend + NestJS backend + Blender/KTX2/OSS asset pipeline).',
       bullets: [
-        '3D engine: decoupled imperative Three.js core with React 18 + TypeScript (60fps loop, ground drag & axis snap, TransformControls, orthogonal piping with 3 flow modes, full-station .glb export)',
-        'Assets & PBR: 58 industrial & Zenner gas-meter models (Blender / GLB via Git LFS) plus custom .glb upload; procedural CanvasTexture PBR materials and offscreen thumbnails',
-        'Low-code dashboard & RBAC: 24-col grid (react-grid-layout) + @dnd-kit + ECharts 6 with 9 atomic widgets, 4 themes (incl. Liquid Glass), 11-module / 23-permission console, remote-api/local-mock dual mode, and SCADA iframe bridge',
-        'Backend server (plant-station-3d-server): NestJS 10 + Fastify 4 + Drizzle ORM + PostgreSQL + JWT; MQTT broker ingestion and WebSocket telemetry gateway with batched history persistence',
+        '3D engine & perf: React 18 + decoupled Three.js core (AgX tone mapping, PCFShadowMap, StaticBatchManager InstancedMesh batching, 2-level LOD, zero-traversal labels, single-chain rAF); Draw Calls 819 → 342 (-58.2%)',
+        'Assets & OSS pipeline: 58 catalog assets (35 industrial + 21 Zenner gas meters via Blender 4.5 & Cycles UVMap_AO), KTX2 (ETC1S/UASTC) + Meshopt (no Draco), 57 transparent WebP thumbnails (manifest v8), and incremental Aliyun OSS hosting with fallback',
+        'Low-code dashboard & console: 24-col grid (react-grid-layout) + @dnd-kit + ECharts 6 with 9 atomic widgets, 4 themes (incl. Liquid Glass), 11-module / 23-permission RBAC console, 3-column docs, and SCADA iframe postMessage bridge',
+        'Backend (plant-station-3d-server): NestJS 10 + Fastify 4 + Drizzle ORM + PostgreSQL 16 / Local-JSON dual storage; Brotli/Gzip (-74.9%), weak ETag/304, optimistic locking (409), OpenAPI 3.1 / Scalar docs, PG16 date_bin downsampling (880k rows 24h in 40ms), and auto Meshopt GLB optimization',
       ],
       showcase: {
-        tagline: 'Browser-native 3D industrial process composition, orthogonal piping, and 24-column digital twin publishing',
+        tagline: 'Browser-native 3D industrial composition, realistic PBR asset CDN, 24-col dashboards, and live MQTT telemetry',
         intro:
-          'Plant Station 3D Studio is a full-stack low-code 3D digital twin platform built for smart gas-meter manufacturing, pressure regulation stations, alarm monitoring, water heat-exchange, and integrated energy stations. An imperative Three.js engine stays decoupled from React 18 state for 60fps responsiveness, paired with plant-station-3d-server (NestJS, Fastify, Drizzle, PostgreSQL, MQTT/WebSocket) as well as offline local-mock mode and SCADA iframe bridge.',
+          'Plant Station 3D Studio is a full-stack low-code 3D digital twin platform for smart gas-meter manufacturing, pressure regulation stations, safety monitoring, water heat-exchange, and integrated energy stations. An imperative Three.js engine stays decoupled from React 18 state, backed by a Blender 4.5 + Cycles AO + KTX2/Meshopt asset pipeline and Aliyun OSS hosting, plus plant-station-3d-server (NestJS 10, Fastify 4, Drizzle, PostgreSQL 16, MQTT/WS) with offline local-mock mode and SCADA iframe integration.',
+        metrics: [
+          { value: '-58.2%', label: 'Draw Calls (819 → 342)' },
+          { value: '-74.9%', label: 'Catalog Gzip payload' },
+          { value: '40 ms', label: '24h query on 880k rows' },
+          { value: '58', label: 'Realistic 3D assets (v8)' },
+        ],
+        architecture: {
+          title: 'Framework & Layered Architecture',
+          diagram: {
+            src: '/projects/plant-station-3d/arch-fullstack.svg',
+            alt: 'Plant Station 3D Studio full-stack architecture diagram',
+            caption: 'Full-stack blueprint covering React 18 + Three.js core, NestJS + Fastify + PG16 server, MQTT/WS telemetry, and offline Blender/KTX2/OSS pipeline.',
+          },
+          layers: [
+            {
+              name: 'Frontend UI & State Layer',
+              tech: 'React 18 · TypeScript · Vite 5 · Zustand 5 · Tailwind · ECharts 6',
+              desc: '11-module / 23-permission RBAC console, 4-mode workbench, 7 Zustand stores with IndexedDB draft & GLB caching, remote-api / local-mock dual mode, and SCADA iframe embedding.',
+            },
+            {
+              name: 'Imperative 3D & Protocol Core',
+              tech: 'Three.js 0.170 · AgX · KTX2Loader · MeshoptDecoder · GLSL',
+              desc: 'Decoupled 60fps loop with ground dragging, axis snap, chamfered orthogonal piping & GLSL flow strips, InstancedMesh batching, Copy-on-Write materials, 2-level LOD, zero-traversal labels, and ScadaBridge v1.0.',
+            },
+            {
+              name: 'Backend API & Security Layer',
+              tech: 'NestJS 10 · Fastify 4 · Zod · OpenAPI 3.1 / Scalar · JWT',
+              desc: '7 domain modules with Brotli/Gzip, weak ETag/304, rate limiting, optimistic locking (409), async bcrypt, Guard caching, station-scope isolation, and /health/ready probes.',
+            },
+            {
+              name: 'Telemetry & Dual-Mode Storage',
+              tech: 'PostgreSQL 16 · Drizzle ORM · MQTT 5 · WebSocket',
+              desc: 'Unified StorageService supporting 11-table PostgreSQL or atomic local-json snapshots; dynamic MQTT Broker config, WS heartbeat/backpressure/?pointIds= filtering, COV deduplication, PG16 date_bin downsampling, and 30-day rolling cleanup.',
+            },
+            {
+              name: 'Offline Asset & OSS CDN Pipeline',
+              tech: 'Blender 4.5 · Cycles AO · KTX2/Meshopt · Aliyun OSS · Nginx',
+              desc: '35 industrial + 21 Zenner gas-meter GLBs with baked UVMap_AO and zero-clipping audits; ETC1S/UASTC + Meshopt reduces VRAM by 75–85%; server auto-optimizes uploaded GLBs and syncs immutable assets to Aliyun OSS with automatic fallback.',
+            },
+          ],
+        },
         highlights: [
           {
             title: '3D Process Studio Workbench',
-            desc: 'Drag in 58 industrial & meter assets with raycast ground dragging, axis snapping, Q/W/E/R/P transforms, chamfered orthogonal piping, configurable floor slabs, and .glb export.',
+            desc: 'Drag in 58 assets with raycast ground dragging, axis snapping, Q/W/E/R/P transforms, chamfered orthogonal piping (3 flow modes + point binding), 6 swappable floors, and .glb export.',
           },
           {
-            title: '24-Column Low-Code Dashboard',
-            desc: 'Floating overlay cards built on react-grid-layout and @dnd-kit with 9 atomic widgets and live ECharts curves; empty regions pass pointer events straight through to 3D orbit/picking.',
+            title: '24-Column Dashboard & SCADA Bridge',
+            desc: 'Floating overlay cards built on react-grid-layout and @dnd-kit with 9 atomic widgets and live ECharts curves; empty regions pass events straight through to 3D orbit/picking.',
           },
           {
-            title: 'Procedural PBR & Dual-Mode Assets',
-            desc: 'Deterministic CanvasTexture brushed steel, perforated metal, and concrete surfaces; 21 Zenner gas-meter models + 35 heavy-industry GLBs plus custom .glb upload.',
+            title: 'Render & Narrowband Optimization',
+            desc: 'Material merging, InstancedMesh batching, and single-chain rAF cut Draw Calls in half; OSS CDN hosting, Nginx pre-compression, and lazy login 3D scene speed up initial loads.',
           },
           {
-            title: 'Enterprise Console & Live Telemetry',
-            desc: '11 console modules guarded by 23 RBAC permissions; NestJS backend ingests MQTT topics, streams over WebSocket, and batches telemetry history into PostgreSQL every 3s.',
+            title: 'Enterprise Backend & Time-Series',
+            desc: '23 RBAC permissions, versioned scene releases, auto Meshopt GLB optimization, PG16 date_bin downsampling, COV write deduplication, and DB-backed media self-healing.',
           },
         ],
         gallery: [
@@ -249,18 +343,23 @@ const projectsBase = [
           },
           {
             src: '/projects/plant-station-3d/04-assets-3d.webp',
-            title: '58-Asset 3D Library with Offscreen Previews',
+            title: '58-Asset 3D Library (WebP + Hover Spin)',
             caption: 'Covers metering skids, cyclone separators, shut-off valves, ultrasonic/membrane/roots meters, and robotic lines with hover turntable previews.',
           },
           {
             src: '/projects/plant-station-3d/05-console-home.webp',
             title: 'Enterprise Console & RBAC Workspace',
-            caption: 'Unified management hub for station projects, published releases, industry presets, data sources, SCADA integration, and permissions.',
+            caption: 'Unified hub for station projects, published releases, industry presets, MQTT subscriptions, SCADA integration, docs, and permissions.',
           },
           {
             src: '/projects/plant-station-3d/06-zenner-meters.webp',
             title: 'Blender-Crafted Zenner Gas Meter Models',
-            caption: '21 custom-modeled Zenner smart NB-IoT, ultrasonic, commercial meters, and corrugated hose fittings stored via Git LFS.',
+            caption: '21 custom-modeled Zenner smart NB-IoT, ultrasonic, commercial meters, and corrugated hose fittings.',
+          },
+          {
+            src: '/projects/plant-station-3d/arch-fullstack.svg',
+            title: 'Full-Stack Architecture Diagram',
+            caption: 'End-to-end overview spanning Studio frontend, Three.js engine, NestJS + Fastify backend, PG16, MQTT/WS telemetry, and OSS asset pipeline.',
           },
         ],
       },
@@ -271,37 +370,73 @@ const projectsBase = [
     period: '2026.12',
     repo: 'https://github.com/vaezxw/git-branch-studio',
     download: 'https://github.com/vaezxw/git-branch-studio/releases',
-    tech: ['tauri', 'rust', 'react', 'ts', 'vite', 'tailwindcss', 'zustand', 'xyflow', 'git'],
+    tech: ['tauri', 'rust', 'react', 'ts', 'vite', 'tailwindcss', 'zustand', 'xyflow', 'git', 'mcp'],
     zh: {
-      name: 'Git Branch Studio · 多仓分支治理工作台',
+      name: 'Git Branch Studio v1.0.0 · 多仓治理与发布管控台',
       summary:
-        '基于 Tauri v2 + Rust + React 的桌面端多仓库 Git 分支治理工作台：融合 SourceTree 风格图谱操作与研发规范泳道拦截，提供 Windows 安装包与在线自动更新。',
+        '「一核、双通道、多形态」多仓库 Git 分支治理、跨仓发布管控与提交度量工作台：同时提供 Tauri v2 桌面端、Cursor/VS Code 扩展（.vsix）与多 AI 平台 MCP 引擎。',
       bullets: [
-        '桌面内核：Tauri v2 + Rust（tokio 异步调度原生 Git CLI、按仓写锁隔离、临时 Worktree、notify v8 监听 .git 变更、keyring 系统凭据存储）',
-        '多仓工作台：多仓标签页、父目录递归扫描（兼容 Windows Junction）、SVG 多轨 DAG 图谱、双模 Diff 查看器及暂存 / 提交 / Pull / Push / Reset 日常操作',
-        '泳道规范治理：React 19 + Zustand v5 + @xyflow/react v12 泳道画布，支持 .git-workflow.json 流向拦截、merge-tree 无感冲突预检、一键重组 test 与 Patch-ID Hotfix 漏合回流',
-        '双平台与自动更新：原生 TLS 对接 GitLab v4 / GitHub REST API（展示 MR/PR 与 CI 状态）；内置 Ed25519 验签在线更新与一键卸载，GitHub Actions 自动构建发布 .exe / .msi 安装包',
+        '共享核心架构：Cargo Workspace 拆分 gbs-core（Rust/tokio 原生 Git CLI、跨进程写锁、隔离 Worktree、notify v8、keyring）与单文件 gbs-cli（mcp/rpc/setup/check-cmd/upgrade/doctor/open）',
+        '发布大师跨仓管控（v1.0.0）：显式发布单模型、4 层跨仓关联（联动建分支/智能发现/手动补绑/游离分支雷达）、跨需求重叠文件预警、一键合测与按序合并 + 快照回滚',
+        '提交统计与热力图（v1.0.0）：6 大 KPI、锁文件噪音过滤、3 套纯同色系色盘、作者别名归并、成员×仓库活跃矩阵，导出 Excel 直开 CSV / Markdown / 可打印 HTML 单页报告',
+        '双视图工作台与 AI 生态：树形 DAG + Hunk 暂存 + 提交防呆体检 + 泳道流向拦截 + 三路冲突/Reflog/Rebase/Bisect；15 个 gbs_* MCP 工具与 MCP Apps (SEP-1865) 接入 Antigravity / Cursor / Codex / WorkBuddy',
       ],
       showcase: {
-        tagline: 'SourceTree 级精细提交操作 × 研发规范泳道治理，告别 test 环境污染与 Hotfix 漏合',
+        tagline: '一核双通道多形态：桌面端 × IDE 扩展 × AI MCP 引擎，打通分支规范、跨仓发布与提交度量全链路',
         intro:
-          'Git Branch Studio 是基于 Tauri v2 与 Rust 打造的桌面端多仓库 Git 治理客户端。它把日常所需的本地/远端分支树、SVG 多轨 DAG 图谱与代码 Diff 对比，和团队级研发规范（如禁止 test 反向合入 main/release/feat、无感 merge-tree 冲突预检、一键重组 test 分支、基于 Patch-ID 的 Hotfix 漏合追踪与批量回流）融合在一个轻量桌面应用中，并内置自动快照回滚与 Ed25519 签名在线升级。',
+          'Git Branch Studio v1.0.0 是一套面向多项目并行研发团队的 Git 分支治理与发布管控工作台，采用 Rust Cargo Workspace（gbs-core + gbs-cli + src-tauri）结合 React 19 统一视图层构建。一套前端 UI 通过 TransportAdapter 同时驱动 Tauri v2 桌面客户端、Cursor / VS Code / Windsurf / Trae 可视化扩展（.vsix）以及多 AI 平台 MCP Apps（SEP-1865）面板，重磅内置「发布大师」跨仓管控台、「提交统计」代码热力图报表中心与 Git 进阶急救工具箱。',
+        metrics: [
+          { value: 'v1.0.0', label: '正式发布（桌面/扩展/CLI）' },
+          { value: '15 个', label: 'gbs_* MCP 治理工具' },
+          { value: '4+ 平台', label: 'Antigravity/Cursor/Codex 等' },
+          { value: '3 种形态', label: 'Tauri / .vsix / MCP App' },
+        ],
+        architecture: {
+          title: '「一核、双通道、多形态」技术架构',
+          diagram: {
+            src: '/projects/git-branch-studio/arch-workspace.svg',
+            alt: 'Git Branch Studio v1.0.0 一核双通道多形态架构图',
+            caption: '统一前端视图层通过 TransportAdapter 适配 Tauri IPC、VS Code Webview RPC 与 MCP App，底层共享 Rust gbs-core 引擎。',
+          },
+          layers: [
+            {
+              name: '统一前端视图层 (src/)',
+              tech: 'React 19 · TypeScript · Vite 6 · Tailwind v4 · Zustand v5 · @xyflow/react v12',
+              desc: '融合树形 DAG 工作台、业务泳道画布、发布大师跨仓管控、提交热力图统计、Hotfix 追踪与双栏图文操作手册（13 章 9 张图解）；支持浅色/深色/系统/液态玻璃 4 套主题与 Ctrl+K 命令面板。',
+            },
+            {
+              name: '统一传输抽象 (TransportAdapter)',
+              tech: 'Tauri invoke · Webview postMessage · @modelcontextprotocol/ext-apps',
+              desc: '屏蔽宿主差异，让同一套 React 工作台代码零分叉运行于桌面端、IDE 侧边栏/编辑区与 Antigravity MCP App (SEP-1865) 交互面板，并支持将冲突文件反向交给 AI 协助解冲突。',
+            },
+            {
+              name: '三大交付形态与自动升级',
+              tech: 'Tauri v2 (.exe/.msi) · VS Code Extension (.vsix) · gbs-cli 单文件二进制',
+              desc: '桌面端支持 Ed25519 验签在线更新与 gbs:// 深度链接；扩展托管 gbs rpc 子进程并支持 Open VSX/Marketplace 升级；CLI 提供 gbs setup 一键探测配置与 PreToolUse 高危命令拦截。',
+            },
+            {
+              name: '共享核心引擎 (crates/gbs-core)',
+              tech: 'Rust · tokio · notify v8 · keyring · reqwest (native-TLS)',
+              desc: '无黑框异步调度原生 Git CLI（注入 LC_ALL=C），按仓写锁隔离；封装 merge-tree 无感预检、临时 Worktree、Patch-ID 漏合分析、跨仓发布发现、并发提交统计、refs/gbs-backup/* 快照与 GitLab/GitHub 对接。',
+            },
+          ],
+        },
         highlights: [
           {
-            title: 'Rust 异步内核与 Worktree 隔离',
-            desc: '基于 tokio 调度原生 Git CLI 并按仓库粒度加写锁；冲突预检、重组 test 与批量 cherry-pick 均在隔离临时 Worktree 中完成，不打断当前工作区开发。',
+            title: '发布大师 · 跨仓需求管控台',
+            desc: '显式发布单支持各仓独立源/目标分支；4 层关联策略（联动建分支/智能发现/手动补绑/游离分支雷达）与跨需求重叠文件预警，一键合测与按序合并自动留存可回滚快照并输出发版通告。',
           },
           {
-            title: '泳道流向拦截与安全快照',
-            desc: '通过 .git-workflow.json 将分支分道到 main / release / test / feat / hotfix / custom，拖线合并自动校验方向规范，重型操作前自动保留 refs/gbs-backup/* 快照。',
+            title: '提交统计 · 热力图与报表中心',
+            desc: '一次扫描前端毫秒级过滤 6 大 KPI 与锁文件噪音；支持经典绿/科技蓝/火焰暖红 3 套同色系色盘、日期下钻、作者别名归并、成员×仓库矩阵，导出 UTF-8 BOM CSV、Markdown 与可打印 HTML/PDF 报告。',
           },
           {
-            title: 'Hotfix 漏合与跨仓联动',
-            desc: '基于 git log --cherry-pick Patch-ID 精准扫描 hotfix 缺失补丁并一键批量回流；多仓总览支持项目分组、Junction 递归扫描、批量 Fetch 与跨仓联动建分支。',
+            title: '泳道规范拦截 & 急救工具箱',
+            desc: '基于 .git-workflow.json 严禁 test 反向污染主干/开发线；树形工作台支持 Hunk 级暂存与提交前敏感信息防呆体检；内置三路冲突解决器、Reflog 时光机、交互式 Rebase、Bisect 与并行 Worktree。',
           },
           {
-            title: 'GitLab / GitHub 协同与自动升级',
-            desc: 'Token 加密存入 Windows Credential Manager，卡片直显 MR/PR 与 CI 状态；集成 tauri-plugin-updater 与 GitHub Actions 自动构建 .exe / .msi 发布包。',
+            title: '多 AI 平台 MCP / 扩展双栖生态',
+            desc: '内置 15 个 gbs_* MCP 工具与 gbs check-cmd 高危命令前置守卫，避免 AI 在终端误执行 force push 或合并 test；Token 加密存系统凭据管理器，GitHub Actions 自动发布签名包。',
           },
         ],
         gallery: [
@@ -313,7 +448,7 @@ const projectsBase = [
           {
             src: '/projects/git-branch-studio/02-tree-workbench.webp',
             title: '树形列表工作台与 SVG 多轨 DAG 图谱',
-            caption: '左栏区分本地与远端分支及待推/待拉计数，右上渲染全仓彩色分支轨线，右下支持统一 Diff 与完整文件内容双模对比及暂存提交。',
+            caption: '左栏区分本地/远端/Tag/Stash 及待推拉计数，右上渲染全仓彩色轨线，右下支持统一/分栏双模 Diff、Hunk 级暂存与提交防呆体检。',
           },
           {
             src: '/projects/git-branch-studio/03-hotfix-tracker.webp',
@@ -323,46 +458,87 @@ const projectsBase = [
           {
             src: '/projects/git-branch-studio/04-multi-repo-overview.webp',
             title: '多仓库总览看板与项目分组',
-            caption: '支持按业务线分组管理多项目仓库，实时展示当前分支、未提交改动、Hotfix 缺口，支持递归扫描（含 Junction）批量 Fetch 与跨仓建同名分支。',
+            caption: '按业务线分组管理多项目仓库，实时展示当前分支、未提交改动、Hotfix 缺口，联动发布大师与跨仓提交统计报表中心。',
           },
           {
             src: '/projects/git-branch-studio/05-home-liquid-glass.webp',
-            title: 'iOS 27 液态玻璃主题首页与演示入口',
-            caption: '支持浅色、深色、跟随系统与液态玻璃四套外观及自定义强调色，内置版本在线检查更新与独立客户端卸载工具。',
+            title: '液态玻璃主题首页与演示入口',
+            caption: '支持浅色、深色、跟随系统与液态玻璃四套外观及自定义强调色，内置版本在线检查更新、双栏图文手册与一键卸载。',
+          },
+          {
+            src: '/projects/git-branch-studio/arch-workspace.svg',
+            title: '「一核、双通道、多形态」架构图',
+            caption: '展示 gbs-core Rust 内核、gbs-cli 单文件引擎、TransportAdapter 与桌面端 / IDE 扩展 / AI 平台 MCP Apps 的协同关系。',
           },
         ],
       },
     },
     en: {
-      name: 'Git Branch Studio',
+      name: 'Git Branch Studio v1.0.0 · Multi-Repo Governance & Release',
       summary:
-        'Tauri v2 + Rust + React desktop multi-repo Git governance workbench: combines SourceTree-style DAG workflows with branch-flow guardrails, shipping Windows installers and auto-updates.',
+        'One-core, dual-channel, multi-form Git branch governance, cross-repo release orchestration, and commit analytics workbench (Tauri v2 desktop + VS Code/Cursor .vsix + AI MCP Apps).',
       bullets: [
-        'Desktop engine: Tauri v2 + Rust (tokio async Git CLI orchestration, per-repo write locks, isolated Worktrees, notify v8 .git watcher, OS keyring credential store)',
-        'Multi-repo workbench: repo tabs, recursive workspace scan (Windows Junction aware), SVG multi-lane DAG graph, dual-mode Diff viewer, and stage / commit / pull / push / reset',
-        'Swimlane governance: React 19 + Zustand v5 + @xyflow/react v12 canvas with .git-workflow.json rules, merge-tree conflict preflight, safe test rebuild, and Patch-ID hotfix cherry-pick backfill',
-        'Platform & updater: native-TLS GitLab v4 / GitHub REST integration (MR/PR & CI status), Ed25519-signed in-app auto-updater, built-in uninstaller, and GitHub Actions .exe / .msi releases',
+        'Shared Rust core: Cargo Workspace splitting gbs-core (tokio Git CLI, per-repo write locks, isolated Worktrees, notify v8, keyring) and single-binary gbs-cli (mcp/rpc/setup/check-cmd/upgrade/doctor/open)',
+        'Release Master (v1.0.0): explicit release plans across repos with different base/target branches, 4-layer discovery (linked creation / smart match / manual bind / orphan radar), overlapping-file warnings, ordered merges & rollback snapshots',
+        'Commit Analytics & Heatmap (v1.0.0): 6 KPIs, lockfile noise exclusion, 3 monochromatic palettes, author alias merging, member×repo matrix, and UTF-8 BOM CSV / Markdown / printable HTML-PDF report exports',
+        'Dual workbench & AI ecosystem: SVG DAG, Hunk staging, pre-commit safety checks, swimlane guardrails, 3-way conflict / Reflog / Rebase / Bisect toolbox, plus 15 gbs_* MCP tools & MCP Apps (SEP-1865) for Antigravity, Cursor, Codex, and WorkBuddy',
       ],
       showcase: {
-        tagline: 'SourceTree-grade commit control meets team swimlane governance — preventing test pollution and missed hotfixes',
+        tagline: 'One Rust core powering desktop, IDE extensions, and AI MCP Apps for branch rules, releases & metrics',
         intro:
-          'Git Branch Studio is a lightweight desktop multi-repo Git governance client built with Tauri v2 and Rust. It unifies daily local/remote branch trees, SVG multi-lane DAG graphs, and dual-mode Diff inspection with workflow swimlane guardrails, conflict-free merge-tree preflight, safe test branch rebuilding, Patch-ID hotfix backfill, automatic safety snapshots, and Ed25519-verified auto-updates.',
+          'Git Branch Studio v1.0.0 is a multi-repo Git governance and release management workbench built as a Rust Cargo Workspace (gbs-core + gbs-cli + src-tauri) paired with a shared React 19 UI. Via TransportAdapter, one codebase drives a Tauri v2 desktop app, a VS Code / Cursor / Windsurf / Trae extension (.vsix), and multi-platform AI MCP Apps (SEP-1865)—shipping Release Master, commit heatmap analytics, and an advanced Git rescue toolbox.',
+        metrics: [
+          { value: 'v1.0.0', label: 'Desktop / .vsix / CLI release' },
+          { value: '15', label: 'gbs_* MCP governance tools' },
+          { value: '4+ AI', label: 'Antigravity/Cursor/Codex/etc.' },
+          { value: '3 Forms', label: 'Tauri / Extension / MCP App' },
+        ],
+        architecture: {
+          title: 'One-Core, Dual-Channel, Multi-Form Architecture',
+          diagram: {
+            src: '/projects/git-branch-studio/arch-workspace.svg',
+            alt: 'Git Branch Studio v1.0.0 architecture diagram',
+            caption: 'Shared React 19 UI routed via TransportAdapter across Tauri IPC, VS Code Webview RPC, and MCP Apps over a single Rust gbs-core engine.',
+          },
+          layers: [
+            {
+              name: 'Shared Frontend UI (src/)',
+              tech: 'React 19 · TypeScript · Vite 6 · Tailwind v4 · Zustand v5 · @xyflow/react v12',
+              desc: 'Unifies tree DAG workbench, swimlane canvas, Release Master, commit heatmaps, hotfix tracker, and a 13-chapter visual manual with 4 themes (incl. Liquid Glass) and Ctrl+K command palette.',
+            },
+            {
+              name: 'Transport Abstraction',
+              tech: 'Tauri invoke · Webview postMessage · @modelcontextprotocol/ext-apps',
+              desc: 'Decouples UI from host runtimes so one React bundle powers desktop, IDE sidebars, and Antigravity MCP Apps (SEP-1865)—even handing conflict files directly back to AI agents.',
+            },
+            {
+              name: '3 Delivery Forms & Auto-Update',
+              tech: 'Tauri v2 (.exe/.msi) · VS Code Extension (.vsix) · gbs-cli binary',
+              desc: 'Ships Ed25519-signed desktop updates & gbs:// deep links, extension-managed gbs rpc subprocesses, and gbs setup / PreToolUse command guardrails.',
+            },
+            {
+              name: 'Core Rust Engine (crates/gbs-core)',
+              tech: 'Rust · tokio · notify v8 · keyring · reqwest (native-TLS)',
+              desc: 'Windowless async Git CLI orchestration (LC_ALL=C) with per-repo write locks, merge-tree preflight, Worktree isolation, Patch-ID backfill, release discovery, parallel stats, backup refs, and GitLab/GitHub APIs.',
+            },
+          ],
+        },
         highlights: [
           {
-            title: 'Async Rust Core & Worktree Isolation',
-            desc: 'Schedules native Git CLI via tokio with per-repo write mutexes; preflights, test rebuilds, and batch cherry-picks run inside isolated Worktrees without disturbing active edits.',
+            title: 'Release Master Cross-Repo Control',
+            desc: 'Explicit release plans support per-repo source/target branches, 4-layer discovery & orphan branch radar, overlap warnings, safe test rebuilds, ordered merges with backup refs, and Markdown release notes.',
           },
           {
-            title: 'Swimlane Guardrails & Safety Snapshots',
-            desc: 'Organizes branches into main / release / test / feat / hotfix / custom lanes via .git-workflow.json, blocks forbidden merges like test -> main, and snapshots refs/gbs-backup/* before heavy ops.',
+            title: 'Commit Heatmap & Reports',
+            desc: '6 KPIs with lockfile noise filtering, 3 color palettes, day-level drilldown, author alias merging, member×repo matrix, and Excel-ready CSV / Markdown / printable HTML-PDF exports.',
           },
           {
-            title: 'Hotfix Backfill & Multi-Repo Sync',
-            desc: 'Uses git log --cherry-pick Patch-ID analysis to spot missing hotfixes across release and customer branches; supports recursive repo scan (including Windows Junctions), batch Fetch, and linked branch creation.',
+            title: 'Swimlane Rules & Rescue Toolbox',
+            desc: 'Blocks forbidden merges (like test -> main) via .git-workflow.json; offers Hunk staging, pre-commit secret/debug lint, 3-way conflict resolver, Reflog, interactive Rebase, Bisect, and Worktrees.',
           },
           {
-            title: 'GitLab / GitHub & Signed Auto-Updates',
-            desc: 'Stores API tokens in Windows Credential Manager via keyring, displays live MR/PR & CI badges, and ships .exe / .msi installers via GitHub Actions with tauri-plugin-updater.',
+            title: 'AI Platform MCP Ecosystem',
+            desc: '15 gbs_* MCP tools plus gbs check-cmd PreToolUse guard stop AI agents from running destructive Git commands; tokens stay in OS Credential Manager with CI-signed GitHub releases.',
           },
         ],
         gallery: [
@@ -374,7 +550,7 @@ const projectsBase = [
           {
             src: '/projects/git-branch-studio/02-tree-workbench.webp',
             title: 'Tree Workbench & Multi-Lane SVG DAG Graph',
-            caption: 'Local/remote branch trees with ahead/behind indicators, colored SVG commit graph, and dual-mode unified Diff / full-file viewer.',
+            caption: 'Local/remote/tag/stash trees, colored SVG commit graph, dual-mode Diff viewer, Hunk staging, and pre-commit safety checks.',
           },
           {
             src: '/projects/git-branch-studio/03-hotfix-tracker.webp',
@@ -384,12 +560,216 @@ const projectsBase = [
           {
             src: '/projects/git-branch-studio/04-multi-repo-overview.webp',
             title: 'Multi-Repo Overview & Project Groups',
-            caption: 'Monitor branch states, dirty changes, and hotfix gaps across grouped repos with batch Fetch and synchronized cross-repo branching.',
+            caption: 'Monitors branch states, dirty edits, and hotfix gaps across grouped repos, linked directly with Release Master and commit analytics.',
           },
           {
             src: '/projects/git-branch-studio/05-home-liquid-glass.webp',
             title: 'Liquid Glass Home & Theme Engine',
-            caption: 'Light, dark, system, and iOS 27 Liquid Glass themes with custom accent colors, in-app signed updater, and built-in uninstaller.',
+            caption: 'Light, dark, system, and Liquid Glass themes with custom accent colors, signed auto-updater, visual docs, and built-in uninstaller.',
+          },
+          {
+            src: '/projects/git-branch-studio/arch-workspace.svg',
+            title: 'One-Core, Dual-Channel, Multi-Form Diagram',
+            caption: 'Architecture mapping gbs-core, gbs-cli, TransportAdapter, desktop app, IDE extension, and AI MCP Apps.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'mts-test-platform',
+    period: '2026.12',
+    tech: [
+      'vue3',
+      'ts',
+      'vite',
+      'pinia',
+      'element-plus',
+      'unocss',
+      'echarts',
+      'scss',
+      'jenkins',
+    ],
+    zh: {
+      name: 'MTS · 远传通讯测试平台',
+      summary:
+        '面向 NB-IoT 水表、工商业燃气表、流量计及通讯模组研发测试的内部联调与协议验证平台：将客户定制协议联调重心前移至公司内部闭环，支持独立部署与微前端嵌入双形态。',
+      bullets: [
+        '技术底座与双形态：Vue 3 + TypeScript + Vite 4 + Pinia + Element Plus + UnoCSS + Sass；支持 4 套语义主题（含浅蓝白 Liquid Glass / 深色模式）及 ?embed=1 / iframe / micro-app 自动无壳嵌入主平台',
+        '协议资产化与编解码引擎：1:N 项目协议独立草稿绑定、冻结防篡改生命周期；内置 TS 协议编解码引擎（嵌套/循环/位域/CRC16/SUM）、可视化上下行帧架构蓝图与多 Sheet XLSX 解析导出',
+        '单表联调与分层密钥：2×2 独立设备详情工作台（动态表单组装下行 + 实时 HEX 报文 + 三层拆帧解析）；Web Crypto（PBKDF2/SHA-256/AES-GCM）托管密钥，遵循「单设备独立密钥 > 协议默认密钥」',
+        '多通道对接与权限审计：已对接测试环境后端接口（14 个 API 模块）；覆盖电信 AEP / 移动 OneNET / 华为云 IoTDA / 联通雁飞及 TCP/UDP/MQTT 网关（拆分 AppKey/AppSecret/MasterKey），3 内置角色并集权限、项目级隔离与 6 维操作审计',
+      ],
+      showcase: {
+        tagline: '协议资产化 × 三层拆帧解析 × 分层密钥托管，使客户侧联调由反复试错降为 1 次最终确证',
+        intro:
+          'MTS（Meter Testing System）远传通讯测试平台面向水表、燃气表、流量计与通讯模组研发测试团队，围绕「项目与协议 → 设备台账与 2×2 详情 → 无线任务 / 数据查看 / 报文调试 → 差分升级 (OTA) → 系统权限审计」构建全链路内部联调闭环。工程采用与主平台同代的技术栈与命名空间目录隔离，既可独立运行（已完成测试环境后端接口联调），也可通过 useAppEmbed 无壳嵌入主平台或零重写整体迁入。',
+        metrics: [
+          { value: '7 大通道', label: 'AEP/OneNET/IoTDA/TCP 等' },
+          { value: '14 模块', label: 'REST API 接口对接层' },
+          { value: '4 套主题', label: 'Liquid Glass + 深色切换' },
+          { value: '3 层解析', label: '帧结构 / 业务层 / 语义层' },
+        ],
+        architecture: {
+          title: '技术框架与系统分层架构',
+          diagram: {
+            src: '/projects/mts-test-platform/arch-mts.svg',
+            alt: 'MTS 远传通讯测试平台技术框架与架构图',
+            caption: 'Vue 3 + TS + Pinia + Element Plus + UnoCSS 技术底座，涵盖双形态外壳、内置协议/加密/XLSX 引擎与 7 大生产通讯方式接入。',
+          },
+          layers: [
+            {
+              name: '运行形态与集成外壳',
+              tech: 'App Shell · useAppEmbed · TagsView · QueryFilterLayout',
+              desc: '独立模式提供 225px/68px 侧栏与 50px 毛玻璃顶栏内嵌多页签、当前项目上下文卡片及 4 套语义主题；检测到 ?embed=1 / iframe / micro-app 自动切换无壳嵌入模式，并支持目录零重写迁入企业主平台。',
+            },
+            {
+              name: '业务视图与公共组件层',
+              tech: 'Vue 3 · Element Plus · UnoCSS · CodeMirror · ECharts · Lucide',
+              desc: '收口首期 8 项业务导航与 6 项系统管理模块，采用吸顶 Tab Hub 聚合协议配置、设备管理、报文调试与差分升级；封装 FrameSchemaDrawer、ProtocolDynamicForm、FrameTreeTable、DeviceDetailPanel 与全局拖拽列宽/持久化抽屉宽度。',
+            },
+            {
+              name: '核心领域与安全引擎层',
+              tech: 'TypeScript · Web Crypto API · xlsx · Pinia',
+              desc: '纯 TS 实现嵌套/循环/位域/CRC16/SUM 编解码引擎、标准水表协议 V2 模板、多 Sheet Excel 解析与版本 diff；基于 PBKDF2 / SHA-256 / AES-GCM 实现分层通信密钥托管；auth-adapter 支持多角色并集与项目级隔离。',
+            },
+            {
+              name: '接口适配与多通道对接层',
+              tech: 'Axios · 14 API 模块 · AEP / OneNET / IoTDA / 雁飞 / TCP / UDP / MQTT',
+              desc: '覆盖认证、组织、产品线、项目、协议、设备、通讯方式、无线任务、报文流水、编解码、差分升级与文件模块，已对接测试环境后端；通讯配置拆分 AppKey / AppSecret / MasterKey，脱敏展示并写入审计。',
+            },
+          ],
+        },
+        highlights: [
+          {
+            title: '受控协议库与 1:N 版本管理',
+            desc: '按水表/气表产品线隔离标准协议库，绑定到项目自动复制为独立草稿微调，支持新建协议向导与多 Sheet XLSX 导入导出；冻结锁定后不可篡改，确保历史报文可追溯。',
+          },
+          {
+            title: '可视化帧架构与三层拆帧解析',
+            desc: '支持可变帧长、上下行独立帧结构与逐字段定义，涵盖命令字典与上报 TLV Tag 数据块；报文解析按「帧结构层 → 业务协议层 → 业务语义层」树形展开并高亮校验异常。',
+          },
+          {
+            title: '2×2 设备详情与分层密钥',
+            desc: '点击台账表号进入单表联调舱：动态根据协议命令生成下行表单、实时回显 TX/RX HEX 流水，支持 NB/4G（IMEI）与 TCP/UDP 动态校验及「设备独立密钥 > 协议默认密钥」优先读取。',
+          },
+          {
+            title: '差分升级 (OTA) 与 RBAC 审计',
+            desc: '支持 .zip/.bin/.mcu 升级包 SHA-256 校验、兼容性筛选与固件版本回读；内置开发/测试/管理员 3 角色（多角色并集 + 菜单权限树动态联动）、项目成员隔离与 6 维操作审计。',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/mts-test-platform/01-mts-workbench.svg',
+            title: '工作台与多主题导航框架示意',
+            caption: '复刻真实工程布局：225px 侧栏内置当前项目上下文卡片、50px 毛玻璃顶栏内嵌 TagsView、Liquid Glass 浅蓝白配色、核心指标与无线任务 HEX 展开行（概念脱敏示意）。',
+          },
+          {
+            src: '/projects/mts-test-platform/02-mts-protocol-engine.svg',
+            title: '协议 1:N 绑定、帧架构与三层解析流',
+            caption: '展示从标准协议库派生独立草稿到冻结归档的完整生命周期、逐字段可变帧长蓝图以及 Raw Frame → Decrypted → Human Value 三层解析机制。',
+          },
+          {
+            src: '/projects/mts-test-platform/03-mts-device-debug.svg',
+            title: '2×2 独立设备详情与 OTA 差分升级闭环',
+            caption: '涵盖设备接入与分层密钥配置、实时加密/解密 HEX 报文流水、ProtocolDynamicForm 动态组装下行表单以及差分包校验回读流程。',
+          },
+          {
+            src: '/projects/mts-test-platform/arch-mts.svg',
+            title: '前端技术框架与分层架构图',
+            caption: '呈现独立/微前端嵌入双形态外壳、业务 Hub 与公共组件、纯 TS 协议与加密引擎、14 个 REST API 模块及 7 大生产通讯通道对接关系。',
+          },
+        ],
+      },
+    },
+    en: {
+      name: 'MTS · Remote Metering Test Platform',
+      summary:
+        'Internal protocol debugging & automated verification platform for NB-IoT water meters, ultrasonic gas meters, flow meters, and comm modules — supporting standalone and micro-app embedding.',
+      bullets: [
+        'Stack & dual shell: Vue 3 + TypeScript + Vite 4 + Pinia + Element Plus + UnoCSS + Sass; 4 semantic themes (incl. Liquid Glass / dark) and automatic chromeless ?embed=1 / iframe / micro-app mode',
+        'Protocol engine & lifecycle: 1:N project protocol drafts with freeze/archive locking, TS codec engine (nested/loop/bitfield/CRC16/SUM), visual uplink/downlink frame schema editor, and multi-sheet XLSX import/export',
+        'Single-meter workbench & keys: 2×2 device detail view (dynamic downlink form + live HEX logs + 3-layer frame decoder); Web Crypto (PBKDF2/SHA-256/AES-GCM) vault with device-key override > protocol default key',
+        'Multi-channel & RBAC: wired to test-env backend APIs (14 modules); supports AEP, OneNET, Huawei IoTDA, Unicom, and TCP/UDP/MQTT gateways (split AppKey/AppSecret/MasterKey), union multi-role RBAC, project isolation & 6-dim audit logs',
+      ],
+      showcase: {
+        tagline: 'Protocol assetization × 3-layer HEX decoding × tiered key vault — turning repeated field debugging into 1 final check',
+        intro:
+          'MTS (Meter Testing System) serves R&D and QA teams working on smart water meters, gas meters, and communication modules. It builds an end-to-end internal loop spanning projects & protocols, device ledgers & 2×2 debugging workbenches, wireless tasks, 3-layer packet inspection, MCU differential OTA upgrades, and RBAC auditing. Built with strict namespace isolation, it runs standalone against test backend APIs or embeds chromelessly into the host enterprise platform.',
+        metrics: [
+          { value: '7 Channels', label: 'AEP/OneNET/IoTDA/TCP etc.' },
+          { value: '14 Modules', label: 'REST API integration layer' },
+          { value: '4 Themes', label: 'Liquid Glass + Dark mode' },
+          { value: '3 Layers', label: 'Frame / Protocol / Semantic' },
+        ],
+        architecture: {
+          title: 'Framework & Layered Architecture',
+          diagram: {
+            src: '/projects/mts-test-platform/arch-mts.svg',
+            alt: 'MTS Remote Metering Test Platform architecture diagram',
+            caption: 'Vue 3 + TS + Pinia + Element Plus + UnoCSS architecture across dual shells, protocol/crypto/XLSX engines, and 7 production comm channels.',
+          },
+          layers: [
+            {
+              name: 'Dual Runtime Shell',
+              tech: 'App Shell · useAppEmbed · TagsView · QueryFilterLayout',
+              desc: 'Standalone mode delivers a 225px/68px sidebar, 50px frosted topbar with embedded TagsView, project context card, and 4 themes; switches to chromeless embed mode under ?embed=1 / iframe / micro-app.',
+            },
+            {
+              name: 'Business Views & Components',
+              tech: 'Vue 3 · Element Plus · UnoCSS · CodeMirror · ECharts · Lucide',
+              desc: '8 core business menus + 6 system modules organized via sticky Tab Hubs; includes FrameSchemaDrawer, ProtocolDynamicForm, FrameTreeTable, DeviceDetailPanel, resizable tables, and synced drawer widths.',
+            },
+            {
+              name: 'Domain & Crypto Engines',
+              tech: 'TypeScript · Web Crypto API · xlsx · Pinia',
+              desc: 'Pure TS codec engine for nested/loop/bitfield/CRC16/SUM frames, standard meter protocol V2 template, multi-sheet XLSX parser & diff; PBKDF2/SHA-256/AES-GCM key vault and union-role auth adapter.',
+            },
+            {
+              name: 'API & Multi-Channel Layer',
+              tech: 'Axios · 14 API modules · AEP / OneNET / IoTDA / TCP / UDP / MQTT',
+              desc: 'Covers auth, org, product lines, projects, protocols, devices, comm channels, wireless tasks, packets, codecs, OTA upgrades, and files—splitting AppKey, AppSecret, and MasterKey securely.',
+            },
+          ],
+        },
+        highlights: [
+          {
+            title: 'Controlled 1:N Protocol Library',
+            desc: 'Product-line isolated standard library clones into project-specific drafts with a creation wizard and multi-sheet XLSX I/O; frozen versions lock down for full historical traceability.',
+          },
+          {
+            title: 'Visual Frame Schema & 3-Layer Parser',
+            desc: 'Variable-length uplink/downlink blueprints with command dictionaries and TLV report tags; tree parser decodes Raw Frame → Decrypted Protocol → Human Semantic Values with checksum highlights.',
+          },
+          {
+            title: '2×2 Device Workbench & Tiered Keys',
+            desc: 'Dynamic command forms assemble downlink HEX alongside live TX/RX logs, enforcing NB/4G IMEI or TCP/UDP rules and resolving device-level keys over protocol defaults.',
+          },
+          {
+            title: 'Differential OTA & 6-Dim Audit',
+            desc: 'Verifies .zip/.bin/.mcu packages with SHA-256, tracks upgrade tasks and firmware readbacks, and enforces union multi-role RBAC with project-level isolation and 6-dimension audit logs.',
+          },
+        ],
+        gallery: [
+          {
+            src: '/projects/mts-test-platform/01-mts-workbench.svg',
+            title: 'Workbench & Multi-Theme Shell Overview',
+            caption: 'Reflects the real Liquid Glass layout: 225px sidebar with project context card, 50px frosted topbar with TagsView, KPIs, and expandable HEX rows (desensitized concept view).',
+          },
+          {
+            src: '/projects/mts-test-platform/02-mts-protocol-engine.svg',
+            title: '1:N Protocol Binding & 3-Layer Decoding',
+            caption: 'Illustrates draft-to-freeze lifecycle, variable-length field blueprint, and Raw Frame → Decrypted → Human Value parsing.',
+          },
+          {
+            src: '/projects/mts-test-platform/03-mts-device-debug.svg',
+            title: '2×2 Device Detail & Differential OTA Loop',
+            caption: 'Combines comm access & tiered key config, live TX/RX HEX logs, ProtocolDynamicForm assembler, and SHA-256 OTA verification.',
+          },
+          {
+            src: '/projects/mts-test-platform/arch-mts.svg',
+            title: 'Frontend Framework & Architecture Diagram',
+            caption: 'Maps dual runtime shells, business hubs, pure TS protocol/crypto engines, 14 REST API modules, and 7 production comm gateways.',
           },
         ],
       },
