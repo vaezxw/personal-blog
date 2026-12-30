@@ -104,49 +104,23 @@
       </svg>
     </section>
 
-    <!-- ========== 2. 主体左宽右窄经典双栏（首屏露出一截） ========== -->
+    <!-- ========== 2. 全宽独立 · 精选作品展厅（与下方文章彻底区分） ========== -->
+    <WorksShowcaseSection />
+
+    <!-- ========== 作品 ↔ 文章 视觉分隔带 ========== -->
+    <div class="section-divider" id="articles">
+      <span class="divider-line" aria-hidden="true"></span>
+      <span class="divider-pill">
+        <span class="divider-kicker mono">LATEST ARTICLES</span>
+        <strong>{{ t('works.articlesDivider') }}</strong>
+      </span>
+      <span class="divider-line" aria-hidden="true"></span>
+    </div>
+
+    <!-- ========== 3. 主体左宽右窄经典双栏（纯文章阅读流） ========== -->
     <div class="cosmos-main">
       <!-- 左侧主栏 (73%) -->
       <section class="cosmos-feed" aria-live="polite">
-        <!-- 顶部精选项目轮播横幅 -->
-        <div
-          class="featured-carousel"
-          @mouseenter="pauseCarousel"
-          @mouseleave="resumeCarousel"
-        >
-          <div
-            v-for="(slide, idx) in featuredSlides"
-            :key="slide.id"
-            class="carousel-slide"
-            :class="{ active: idx === activeSlide }"
-          >
-            <img :src="slide.img" :alt="slide.title" class="carousel-img" />
-            <div class="carousel-scrim" aria-hidden="true"></div>
-            <div class="carousel-content">
-              <span class="carousel-badge mono">{{ slide.badge }}</span>
-              <h2>{{ slide.title }}</h2>
-              <p>{{ slide.desc }}</p>
-              <RouterLink :to="slide.to" class="carousel-cta">
-                {{ t('home.carouselView') }}
-                <span aria-hidden="true">›</span>
-              </RouterLink>
-            </div>
-          </div>
-
-          <div class="carousel-dots" role="tablist" :aria-label="t('home.pinned')">
-            <button
-              v-for="(slide, idx) in featuredSlides"
-              :key="slide.id"
-              type="button"
-              class="carousel-dot"
-              :class="{ active: idx === activeSlide }"
-              :aria-selected="idx === activeSlide"
-              :aria-label="slide.title"
-              @click="activeSlide = idx"
-            ></button>
-          </div>
-        </div>
-
         <!-- 离线预览友好提示（仅在本地 npm run dev 未连 D1 后端时出现） -->
         <div v-if="usingPreviewFallback" class="offline-tip">
           <span class="offline-badge mono">PREVIEW</span>
@@ -404,6 +378,7 @@ export default { name: 'HomeView' }
 import { computed, onActivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { fetchPostsCached } from '../api'
 import TipJarModal from '../components/TipJarModal.vue'
+import WorksShowcaseSection from '../components/WorksShowcaseSection.vue'
 import { useLocale } from '../composables/useLocale.js'
 import {
   DEFAULT_DAY_WALLPAPER,
@@ -537,63 +512,6 @@ function initStars() {
   }
 }
 
-/* ---------- 精选项目轮播 ---------- */
-const featuredSlides = computed(() => [
-  {
-    id: 'p3d',
-    badge: 'FULL-STACK 3D',
-    title: isEn.value
-      ? 'Plant Station 3D Studio · Digital Twin'
-      : 'Plant Station 3D Studio · 工业数字孪生全栈平台',
-    desc: isEn.value
-      ? 'Three.js + Blender KTX2/Meshopt + NestJS + PG16 + MQTT/WS'
-      : 'React 18 + Three.js + Blender 写实管线 + NestJS / PG16 / MQTT 实时遥测',
-    img: '/projects/plant-station-3d/01-studio-3d.webp',
-    to: '/about',
-  },
-  {
-    id: 'gbs',
-    badge: 'DESKTOP · V1.0.0',
-    title: isEn.value
-      ? 'Git Branch Studio v1.0.0'
-      : 'Git Branch Studio v1.0.0 · 多仓治理与发布管控台',
-    desc: isEn.value
-      ? 'Rust + Tauri v2 + VS Code/Cursor .vsix + 15 MCP Apps Tools'
-      : '一核双通道多形态：桌面端 · IDE 扩展 · AI 平台 MCP Apps · 热力图报表',
-    img: '/projects/git-branch-studio/01-swimlane-canvas.webp',
-    to: '/about',
-  },
-  {
-    id: 'mts',
-    badge: 'IOT PLATFORM',
-    title: isEn.value
-      ? 'MTS · Remote Metering Test Platform'
-      : 'MTS · 远传通讯测试平台',
-    desc: isEn.value
-      ? 'Vue 3 + TS Protocol Codec · 3-Layer HEX Parser · Tiered Keys'
-      : '协议 1:N 资产化 · 上下行帧架构 · 三层拆帧解析 · 差分升级闭环',
-    img: '/projects/mts-test-platform/01-mts-workbench.svg',
-    to: '/about',
-  },
-])
-
-const activeSlide = ref(0)
-let carouselTimer = null
-function startCarousel() {
-  stopCarousel()
-  carouselTimer = setInterval(() => {
-    activeSlide.value = (activeSlide.value + 1) % featuredSlides.value.length
-  }, 4800)
-}
-function stopCarousel() {
-  if (carouselTimer) {
-    clearInterval(carouselTimer)
-    carouselTimer = null
-  }
-}
-function pauseCarousel() { stopCarousel() }
-function resumeCarousel() { startCarousel() }
-
 const demoPosts = computed(() => [
   {
     id: 'demo-p3d',
@@ -715,7 +633,6 @@ let cleanupStars = null
 
 onMounted(async () => {
   stepTypewriter()
-  startCarousel()
   cleanupStars = initStars()
   await loadPosts({ showLoading: true })
   ready.value = true
@@ -728,7 +645,6 @@ onActivated(() => {
 
 onUnmounted(() => {
   if (typeTimer) clearTimeout(typeTimer)
-  stopCarousel()
   if (cleanupStars) cleanupStars()
 })
 </script>
@@ -907,12 +823,54 @@ html[data-accent='violet'] .hero-cosmos {
   fill: var(--body-base-1);
 }
 
-/* ---------- 2. 主体双栏容器 (73% / 24% 呼吸间距) ---------- */
+.section-divider {
+  position: relative;
+  z-index: 5;
+  width: min(1220px, calc(100% - 2rem));
+  margin: 2.75rem auto 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+.divider-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+}
+
+.divider-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.divider-pill strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* ---------- 3. 主体双栏容器 (73% / 24% 呼吸间距) ---------- */
 .cosmos-main {
   position: relative;
   z-index: 5;
   width: min(1220px, calc(100% - 2rem));
-  margin: -1.1rem auto 0;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 292px;
   gap: 1.65rem;
@@ -923,131 +881,6 @@ html[data-accent='violet'] .hero-cosmos {
   display: grid;
   gap: 1.15rem;
   min-width: 0;
-}
-
-/* ---------- 精选项目轮播 Banner ---------- */
-.featured-carousel {
-  position: relative;
-  height: clamp(230px, 28vw, 326px);
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: #0b1220;
-  box-shadow: var(--shadow-lg);
-}
-
-.carousel-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.55s ease, transform 0.65s ease;
-  transform: scale(1.02);
-}
-
-.carousel-slide.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: scale(1);
-}
-
-.carousel-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.carousel-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.52) 55%, rgba(9, 13, 22, 0.92) 100%),
-    linear-gradient(90deg, rgba(9, 13, 22, 0.72) 0%, rgba(9, 13, 22, 0.12) 65%);
-}
-
-.carousel-content {
-  position: absolute;
-  left: 1.6rem;
-  right: 1.6rem;
-  bottom: 1.45rem;
-  color: #f8fafc;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.42rem;
-}
-
-.carousel-badge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  padding: 0.2rem 0.62rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px);
-}
-
-.carousel-content h2 {
-  margin: 0;
-  font-size: clamp(1.2rem, 2.2vw, 1.62rem);
-  font-weight: 800;
-  color: #ffffff;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
-}
-
-.carousel-content p {
-  margin: 0;
-  font-size: 0.88rem;
-  color: rgba(226, 232, 240, 0.86);
-  max-width: 38rem;
-}
-
-.carousel-cta {
-  margin-top: 0.3rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.42rem 1.05rem;
-  border-radius: 999px;
-  background: var(--accent-grad);
-  color: #ffffff;
-  font-size: 0.84rem;
-  font-weight: 650;
-  text-decoration: none;
-  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.carousel-cta:hover {
-  color: #ffffff;
-  transform: translateY(-1px);
-  opacity: 0.94;
-}
-
-.carousel-dots {
-  position: absolute;
-  right: 1.4rem;
-  bottom: 1.4rem;
-  display: flex;
-  gap: 0.4rem;
-  z-index: 4;
-}
-
-.carousel-dot {
-  width: 18px;
-  height: 5px;
-  border: none;
-  border-radius: 999px;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.36);
-  transition: width 0.28s ease, background 0.28s ease;
-}
-
-.carousel-dot.active {
-  width: 32px;
-  background: var(--accent);
 }
 
 /* ---------- 斜切全出血 · 左右交替文章卡片 ---------- */
@@ -1747,15 +1580,6 @@ html[data-accent='violet'] .hero-cosmos {
   .cosmos-main {
     width: min(100% - 1.1rem, 920px);
     gap: 1.1rem;
-  }
-  .featured-carousel {
-    height: 220px;
-    border-radius: 16px;
-  }
-  .carousel-content {
-    left: 1rem;
-    right: 1rem;
-    bottom: 1rem;
   }
   .diag-card {
     height: auto;

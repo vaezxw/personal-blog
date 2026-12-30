@@ -14,7 +14,18 @@
       </RouterLink>
       <div class="header-right">
         <nav class="nav">
-          <RouterLink to="/">{{ t('nav.posts') }}</RouterLink>
+          <RouterLink
+            to="/"
+            :class="{ 'router-link-active': route.name === 'home' && route.hash !== '#works' }"
+            exact-active-class=""
+            active-class=""
+          >{{ t('nav.posts') }}</RouterLink>
+          <RouterLink
+            :to="{ path: '/', hash: '#works' }"
+            :class="{ 'router-link-active': route.name === 'home' && route.hash === '#works' }"
+            exact-active-class=""
+            active-class=""
+          >{{ t('nav.works') }}</RouterLink>
           <RouterLink to="/about">{{ t('nav.about') }}</RouterLink>
           <RouterLink v-if="canTools" to="/tools">{{ t('nav.tools') }}</RouterLink>
           <RouterLink v-if="canChat" to="/chat">{{ t('nav.chat') }}</RouterLink>

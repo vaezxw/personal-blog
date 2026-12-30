@@ -4,6 +4,7 @@ export const messages = {
   zh: {
     nav: {
       posts: '文章',
+      works: '作品',
       about: '关于我',
       tools: '工具箱',
       chat: 'AI 对话',
@@ -81,6 +82,13 @@ export const messages = {
       techCloudTitle: '学无止境 · 技术栈',
       randomTitle: '更多阅读',
       allAbout: '全部项目',
+    },
+    works: {
+      title: '精选作品展厅',
+      subtitle: '独立设计、主导与全栈交付的代表作，点击任意卡片原地查看图文、关键指标与分层架构。',
+      viewAll: '全部 {count} 项作品',
+      openTour: '查看图文与架构',
+      articlesDivider: '最新文章 & 随想',
     },
     search: {
       title: '搜索',
@@ -824,6 +832,7 @@ export const messages = {
   en: {
     nav: {
       posts: 'Posts',
+      works: 'Works',
       about: 'About',
       tools: 'Tools',
       chat: 'Chat',
@@ -902,6 +911,13 @@ export const messages = {
       techCloudTitle: 'Tech Stack Cloud',
       randomTitle: 'More Reading',
       allAbout: 'All Projects',
+    },
+    works: {
+      title: 'Featured Works',
+      subtitle: 'Selected full-stack, desktop, IoT & cross-platform builds — click any card for visuals & architecture.',
+      viewAll: 'All {count} builds',
+      openTour: 'Explore tour',
+      articlesDivider: 'Latest Articles & Notes',
     },
     search: {
       title: 'Search',
