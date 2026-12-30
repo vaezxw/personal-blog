@@ -239,7 +239,12 @@
             <div class="banner-wave"></div>
           </div>
           <div class="author-avatar-ring">
-            <img :src="profile.avatar || '/author-avatar.jpg'" :alt="profile.handle || profile.name" class="author-avatar" />
+            <img
+              :src="profile.avatar || '/author-avatar-v2.jpg'"
+              :alt="profile.handle || profile.name"
+              class="author-avatar"
+              @error="onAuthorAvatarError"
+            />
           </div>
           <h3 class="author-name">{{ profile.name }}</h3>
           <p class="author-handle mono">@{{ profile.handle || 'vaezxw' }}</p>
@@ -418,6 +423,13 @@ const tipOpen = ref(false)
 const ready = ref(false)
 const copiedField = ref('')
 let copyTimer = null
+
+function onAuthorAvatarError(e) {
+  const img = e?.target
+  if (!img || img.dataset.fallbackDone) return
+  img.dataset.fallbackDone = '1'
+  img.src = '/logo-mark.svg'
+}
 
 async function copyAuthorField(value, field) {
   if (!value) return

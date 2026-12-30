@@ -1,5 +1,23 @@
 const API_BASE = import.meta.env.VITE_API_BASE || ''
 const USER_KEY = 'blog_user'
+const SESSION_HINT_KEY = 'mohhen_has_session'
+
+export function hasSessionHint() {
+  if (getStoredUser()) return true
+  try {
+    return localStorage.getItem(SESSION_HINT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function clearSessionHint() {
+  try {
+    localStorage.removeItem(SESSION_HINT_KEY)
+  } catch {
+    /* ignore */
+  }
+}
 
 export function getStoredUser() {
   try {
@@ -9,9 +27,18 @@ export function getStoredUser() {
   }
 }
 
-export function setStoredUser(user) {
-  if (user) sessionStorage.setItem(USER_KEY, JSON.stringify(user))
-  else sessionStorage.removeItem(USER_KEY)
+export function setStoredUser(user, { clearHint = false } = {}) {
+  if (user) {
+    sessionStorage.setItem(USER_KEY, JSON.stringify(user))
+    try {
+      localStorage.setItem(SESSION_HINT_KEY, '1')
+    } catch {
+      /* ignore */
+    }
+  } else {
+    sessionStorage.removeItem(USER_KEY)
+    if (clearHint) clearSessionHint()
+  }
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('mohhen-auth-change', { detail: { user } }))
   }
@@ -22,9 +49,13 @@ async function tryRefresh() {
     method: 'POST',
     credentials: 'include',
   })
-  if (!res.ok) return null
+  if (!res.ok) {
+    clearSessionHint()
+    return null
+  }
   const data = await res.json().catch(() => ({}))
   if (data.user) setStoredUser(data.user)
+  else clearSessionHint()
   return data.user || null
 }
 
@@ -294,7 +325,7 @@ export function logout() {
   invalidateMeCache()
   invalidatePostsCache()
   invalidatePostCache()
-  setStoredUser(null)
+  setStoredUser(null, { clearHint: true })
   return request('/api/auth/logout', { method: 'POST' })
 }
 

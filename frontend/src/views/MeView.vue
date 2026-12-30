@@ -210,7 +210,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getStoredUser, login, logout, meCached, register, setStoredUser } from '../api'
+import { getStoredUser, hasSessionHint, login, logout, meCached, register, setStoredUser } from '../api'
 import { useLocale } from '../composables/useLocale.js'
 import AiConnectionSettings from '../components/AiConnectionSettings.vue'
 import { hasPermission } from '../utils/permissions.js'
@@ -307,13 +307,17 @@ async function doLogout() {
 }
 
 async function refresh() {
+  if (!hasSessionHint()) {
+    user.value = null
+    return
+  }
   try {
     const data = await meCached()
     user.value = data.user
     setStoredUser(data.user)
   } catch {
     user.value = null
-    setStoredUser(null)
+    setStoredUser(null, { clearHint: true })
   }
 }
 

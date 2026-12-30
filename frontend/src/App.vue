@@ -391,6 +391,7 @@ import {
   fetchNotifications,
   fetchUnreadCount,
   getStoredUser,
+  hasSessionHint,
   logout,
   markNotificationsRead,
   meCached,
@@ -498,13 +499,21 @@ function openNotification(n) {
 }
 
 async function refreshUser() {
+  // 仅当本地存在登录态或历史未退出会话标记时才探测 /api/auth/me，避免未登录访客控制台出现 401 报错
+  if (!hasSessionHint()) {
+    currentUser.value = null
+    unreadCount.value = 0
+    dmUnreadCount.value = 0
+    notifications.value = []
+    return
+  }
   try {
     const data = await meCached()
     currentUser.value = data.user
     setStoredUser(data.user)
   } catch {
     currentUser.value = null
-    setStoredUser(null)
+    setStoredUser(null, { clearHint: true })
     unreadCount.value = 0
     dmUnreadCount.value = 0
     notifications.value = []

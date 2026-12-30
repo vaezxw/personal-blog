@@ -17,7 +17,12 @@
       <div class="about-hero-inner">
         <div class="about-id-card">
           <div class="about-avatar-ring">
-            <img :src="profile.avatar || '/author-avatar.jpg'" :alt="profile.handle || profile.name" class="about-avatar" />
+            <img
+              :src="profile.avatar || '/author-avatar-v2.jpg'"
+              :alt="profile.handle || profile.name"
+              class="about-avatar"
+              @error="onAboutAvatarError"
+            />
           </div>
           <div class="about-id-text">
             <span class="about-eyebrow mono">$ whoami · @{{ profile.handle || 'vaezxw' }} · {{ profile.location }}</span>
@@ -506,6 +511,13 @@ const resumeStudioOpen = ref(false)
 const activeShowcaseId = ref('')
 const copiedAbout = ref('')
 let copyAboutTimer = null
+
+function onAboutAvatarError(e) {
+  const img = e?.target
+  if (!img || img.dataset.fallbackDone) return
+  img.dataset.fallbackDone = '1'
+  img.src = '/logo-mark.svg'
+}
 
 async function copyAboutField(val, key) {
   if (!val) return

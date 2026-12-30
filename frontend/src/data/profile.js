@@ -3,7 +3,7 @@
 const profileZh = {
   name: 'VAE',
   handle: 'vaezxw',
-  avatar: '/author-avatar.jpg',
+  avatar: '/author-avatar-v2.jpg',
   wechat: 'One_Plus_Vae',
   title: '前端开发工程师',
   location: '上海',
@@ -31,7 +31,7 @@ const profileZh = {
 const profileEn = {
   name: 'VAE',
   handle: 'vaezxw',
-  avatar: '/author-avatar.jpg',
+  avatar: '/author-avatar-v2.jpg',
   wechat: 'One_Plus_Vae',
   title: 'Frontend Engineer',
   location: 'Shanghai',

@@ -479,6 +479,7 @@ import {
   fetchComments,
   fetchPostCached,
   getStoredUser,
+  hasSessionHint,
   meCached,
   peekPostCache,
   recordPostView,
@@ -1000,19 +1001,23 @@ async function openDmShare() {
   dmShareLoading.value = true
 
   try {
-    // Refresh session: sessionStorage may still have user while cookies expired
-    try {
-      const data = await meCached()
-      if (data?.user) {
-        currentUser.value = data.user
-        setStoredUser(data.user)
-      } else {
-        currentUser.value = null
-        setStoredUser(null)
-      }
-    } catch {
+    // Refresh session only when a session hint exists to avoid noisy 401s for guests
+    if (!hasSessionHint()) {
       currentUser.value = null
-      setStoredUser(null)
+    } else {
+      try {
+        const data = await meCached()
+        if (data?.user) {
+          currentUser.value = data.user
+          setStoredUser(data.user)
+        } else {
+          currentUser.value = null
+          setStoredUser(null, { clearHint: true })
+        }
+      } catch {
+        currentUser.value = null
+        setStoredUser(null, { clearHint: true })
+      }
     }
 
     if (!currentUser.value) {
@@ -1177,6 +1182,10 @@ async function removeComment(c) {
 async function restoreUser() {
   const stored = getStoredUser()
   if (stored) currentUser.value = stored
+  if (!hasSessionHint()) {
+    currentUser.value = null
+    return
+  }
   try {
     const data = await meCached()
     currentUser.value = data.user
