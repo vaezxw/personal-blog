@@ -742,7 +742,7 @@ onUnmounted(() => {
 .hero-cosmos {
   position: relative;
   width: 100%;
-  height: clamp(360px, 68vh, 590px);
+  height: clamp(390px, 68vh, 650px);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -764,9 +764,13 @@ html[data-accent='violet'] .hero-cosmos {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 62%;
   pointer-events: none;
   animation: heroSlowZoom 28s ease-in-out infinite alternate;
+}
+
+.hero-cosmos.is-day-hero .cosmos-photo-bg {
+  object-position: center 78%;
 }
 
 .cosmos-photo-scrim {

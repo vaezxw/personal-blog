@@ -717,8 +717,12 @@ html[data-accent='violet'] .about-hero-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 46%;
+  object-position: center 62%;
   pointer-events: none;
+}
+
+.about-hero-banner.is-day-hero .about-hero-photo {
+  object-position: center 78%;
 }
 
 .about-hero-scrim {
