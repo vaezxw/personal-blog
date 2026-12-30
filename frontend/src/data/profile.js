@@ -2,6 +2,9 @@
 
 const profileZh = {
   name: 'VAE',
+  handle: 'vaezxw',
+  avatar: '/author-avatar.jpg',
+  wechat: 'One_Plus_Vae',
   title: '前端开发工程师',
   location: '上海',
   email: '2148983461@qq.com',
@@ -27,6 +30,9 @@ const profileZh = {
 
 const profileEn = {
   name: 'VAE',
+  handle: 'vaezxw',
+  avatar: '/author-avatar.jpg',
+  wechat: 'One_Plus_Vae',
   title: 'Frontend Engineer',
   location: 'Shanghai',
   email: '2148983461@qq.com',

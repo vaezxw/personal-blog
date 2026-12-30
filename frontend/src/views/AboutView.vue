@@ -17,10 +17,10 @@
       <div class="about-hero-inner">
         <div class="about-id-card">
           <div class="about-avatar-ring">
-            <img src="/logo-mark.svg" :alt="profile.name" class="about-avatar" />
+            <img :src="profile.avatar || '/author-avatar.jpg'" :alt="profile.handle || profile.name" class="about-avatar" />
           </div>
           <div class="about-id-text">
-            <span class="about-eyebrow mono">$ whoami · {{ profile.location }}</span>
+            <span class="about-eyebrow mono">$ whoami · @{{ profile.handle || 'vaezxw' }} · {{ profile.location }}</span>
             <h1>{{ profile.name }}</h1>
             <p class="about-role">
               {{ profile.title }} · {{ t('about.yearsExp', { years: profile.years }) }}
@@ -31,7 +31,12 @@
                 {{ t('about.resumeOpen') }}
               </button>
               <a :href="profile.github" target="_blank" rel="noopener" class="hero-btn">GitHub</a>
-              <a :href="`mailto:${profile.email}`" class="hero-btn">{{ profile.email }}</a>
+              <button type="button" class="hero-btn" @click="copyAboutField(profile.email, 'email')">
+                {{ copiedAbout === 'email' ? (isEn ? 'Copied ✓' : '已复制 ✓') : profile.email }}
+              </button>
+              <button v-if="profile.wechat" type="button" class="hero-btn" @click="copyAboutField(profile.wechat, 'wechat')">
+                {{ copiedAbout === 'wechat' ? (isEn ? 'WeChat Copied ✓' : '微信已复制 ✓') : `WeChat: ${profile.wechat}` }}
+              </button>
               <div class="about-share-light">
                 <AboutShareBar />
               </div>
@@ -499,6 +504,20 @@ const otherProjects = computed(() =>
 
 const resumeStudioOpen = ref(false)
 const activeShowcaseId = ref('')
+const copiedAbout = ref('')
+let copyAboutTimer = null
+
+async function copyAboutField(val, key) {
+  if (!val) return
+  try {
+    await navigator.clipboard.writeText(val)
+    copiedAbout.value = key
+    if (copyAboutTimer) clearTimeout(copyAboutTimer)
+    copyAboutTimer = setTimeout(() => { copiedAbout.value = '' }, 1800)
+  } catch {
+    /* ignore */
+  }
+}
 const selectedTech = ref('')
 const selectedProject = ref('')
 const activeCategory = ref('')
@@ -839,6 +858,7 @@ html[data-accent='violet'] .about-hero-bg {
   width: 100%;
   height: 100%;
   border-radius: 22px;
+  object-fit: cover;
   display: block;
 }
 

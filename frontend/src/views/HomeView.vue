@@ -233,17 +233,28 @@
 
       <!-- 右侧粘性精品侧边栏 (27%) -->
       <aside class="cosmos-sidebar">
-        <!-- 1. 博主名片卡 -->
+        <!-- 1. 博主名片卡（默认未登录亦完整展示作者信息与头像） -->
         <div class="side-card author-card">
           <div class="author-banner" aria-hidden="true">
             <div class="banner-wave"></div>
           </div>
           <div class="author-avatar-ring">
-            <img src="/logo-mark.svg" alt="VAE" class="author-avatar" />
+            <img :src="profile.avatar || '/author-avatar.jpg'" :alt="profile.handle || profile.name" class="author-avatar" />
           </div>
           <h3 class="author-name">{{ profile.name }}</h3>
+          <p class="author-handle mono">@{{ profile.handle || 'vaezxw' }}</p>
           <p class="author-role">{{ t('home.sidebarRole') }}</p>
           <p class="author-bio">{{ t('home.sidebarBio') }}</p>
+          <div class="author-contact-chips">
+            <button type="button" class="contact-pill mono" :title="isEn ? 'Copy email' : '点击复制邮箱'" @click="copyAuthorField(profile.email, 'email')">
+              <span>✉</span>
+              <span class="truncate">{{ copiedField === 'email' ? (isEn ? 'Email copied ✓' : '已复制邮箱 ✓') : profile.email }}</span>
+            </button>
+            <button v-if="profile.wechat" type="button" class="contact-pill mono" :title="isEn ? 'Copy WeChat' : '点击复制微信号'" @click="copyAuthorField(profile.wechat, 'wechat')">
+              <span>💬</span>
+              <span class="truncate">{{ copiedField === 'wechat' ? (isEn ? 'WeChat copied ✓' : '已复制微信 ✓') : `WeChat: ${profile.wechat}` }}</span>
+            </button>
+          </div>
           <div class="social-divider">
             <span>{{ isEn ? 'Social' : '社交账号' }}</span>
           </div>
@@ -405,6 +416,22 @@ const loading = ref(true)
 const error = ref('')
 const tipOpen = ref(false)
 const ready = ref(false)
+const copiedField = ref('')
+let copyTimer = null
+
+async function copyAuthorField(value, field) {
+  if (!value) return
+  try {
+    await navigator.clipboard.writeText(value)
+    copiedField.value = field
+    if (copyTimer) clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
+      copiedField.value = ''
+    }, 1800)
+  } catch {
+    /* ignore */
+  }
+}
 
 /* ---------- 代码风打字机 ---------- */
 const quotesZh = [
@@ -526,7 +553,7 @@ const demoPosts = computed(() => [
     viewCount: 1248,
     likeCount: 68,
     commentCount: 12,
-    authorUsername: 'VAE',
+    authorUsername: 'vaezxw',
     coverUrl: '/projects/plant-station-3d/02-present-twin.webp',
     demoTo: '/about',
   },
@@ -543,7 +570,7 @@ const demoPosts = computed(() => [
     viewCount: 936,
     likeCount: 54,
     commentCount: 9,
-    authorUsername: 'VAE',
+    authorUsername: 'vaezxw',
     coverUrl: '/projects/git-branch-studio/02-tree-workbench.webp',
     demoTo: '/about',
   },
@@ -560,7 +587,7 @@ const demoPosts = computed(() => [
     viewCount: 782,
     likeCount: 41,
     commentCount: 7,
-    authorUsername: 'VAE',
+    authorUsername: 'vaezxw',
     coverUrl: '/projects/mts-test-platform/02-mts-protocol-engine.svg',
     demoTo: '/about',
   },
@@ -1267,6 +1294,7 @@ html[data-accent='violet'] .hero-cosmos {
   width: 100%;
   height: 100%;
   border-radius: 50%;
+  object-fit: cover;
   display: block;
 }
 
@@ -1274,6 +1302,46 @@ html[data-accent='violet'] .hero-cosmos {
   margin: 0;
   font-size: 1.18rem;
   font-weight: 800;
+}
+
+.author-handle {
+  margin: 0.1rem 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.author-contact-chips {
+  display: grid;
+  gap: 0.36rem;
+  margin-bottom: 0.85rem;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  width: 100%;
+  padding: 0.34rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--stat-bg);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.contact-pill:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.contact-pill .truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .author-role {
